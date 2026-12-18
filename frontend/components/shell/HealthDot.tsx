@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { apiGet, ApiError, type Schemas } from "@/lib/api/client";
+import { apiGet, ApiError, STATIC, type Schemas } from "@/lib/api/client";
 import { useT } from "@/lib/useT";
 
 export type HealthState = "ok" | "warming" | "degraded" | "unreachable";
@@ -10,6 +10,7 @@ export function useHealth(): { state: HealthState; detail: string } {
   const { data, error } = useQuery({
     queryKey: ["health"],
     queryFn: () => apiGet<Schemas["HealthResponse"]>("/api/health"),
+    enabled: !STATIC,
     refetchInterval: (q) => (q.state.data?.status === "ok" ? 30_000 : 5_000),
     retry: 0,
   });
@@ -26,6 +27,7 @@ export function useHealth(): { state: HealthState; detail: string } {
 export function HealthDot() {
   const { t } = useT();
   const { state, detail } = useHealth();
+  if (STATIC) return null;
   const label = t(`health.${state}`, { detail });
   const fill =
     state === "ok"

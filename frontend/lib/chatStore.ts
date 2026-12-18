@@ -1,9 +1,11 @@
 "use client";
 
 import { create } from "zustand";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, STATIC } from "@/lib/api/client";
 import { applyEvent, newTurn, type Turn } from "@/lib/chat";
-import { streamChat } from "@/lib/sse";
+import { questionKey } from "@/lib/api/static";
+import { loadCanned, streamChat } from "@/lib/sse";
+import { useStaticNotice } from "@/lib/staticNotice";
 
 export interface EvidenceRef {
   ipoId: string;
@@ -42,6 +44,11 @@ export const useChat = create<ChatState>()((set, get) => {
       const q = question.trim();
       if (!q) return;
       if ((get().turns[ipoId] ?? []).some((t) => t.status === "streaming")) return;
+      // Static site: only questions with a prepared answer run; anything else explains why in a popup.
+      if (STATIC && !(questionKey(q) in (await loadCanned(ipoId)))) {
+        useStaticNotice.getState().show("chat");
+        return;
+      }
       const id = `t${++counter}`;
       set((s) => ({ turns: { ...s.turns, [ipoId]: [...(s.turns[ipoId] ?? []), newTurn(id, ipoId, q)] } }));
       try {

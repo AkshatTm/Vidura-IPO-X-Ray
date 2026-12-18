@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { STATIC } from "@/lib/api/client";
+import { staticPageUrl } from "@/lib/api/static";
 import type { Highlight } from "@/lib/store";
 import { useT } from "@/lib/useT";
 import type { DocKind } from "@/lib/doc";
@@ -9,7 +11,7 @@ export type Zoom = "fit" | "100" | "150";
 
 /** `width` asks the API for a smaller WebP (the thumbnail strip); omit it for the full page. */
 export const pageUrl = (ipoId: string, doc: string, n: number, width?: number) =>
-  `/api/ipos/${ipoId}/pages/${n}?doc=${doc}${width ? `&w=${width}` : ""}`;
+  STATIC ? staticPageUrl(ipoId, doc, n, width) : `/api/ipos/${ipoId}/pages/${n}?doc=${doc}${width ? `&w=${width}` : ""}`;
 
 const VERDICT_VAR: Record<Highlight["kind"], string> = {
   source: "--stamp",
@@ -95,7 +97,7 @@ export function PageViewer({ ipoId, doc, page, total, pageSize, zoom, highlight,
       >
         {!ready && !failed && <div className="skeleton absolute inset-0 !rounded-none" aria-hidden />}
         {failed === src ? (
-          <p className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-muted">{t("err.page_out_of_range")}</p>
+          <p className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-muted">{t(STATIC ? "static.page.missing" : "err.page_out_of_range")}</p>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element -- pages come from the API as WebP; next/image would re-encode them
           <img

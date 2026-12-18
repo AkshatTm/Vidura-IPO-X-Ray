@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { STATIC } from "@/lib/api/client";
 import { useSuggested } from "@/lib/api/hooks";
 import { useChat } from "@/lib/chatStore";
 import type { StringKey } from "@/lib/copy";
@@ -34,6 +35,7 @@ export function AskPane({ ipoId, company }: { ipoId: string; company: string }) 
     <section data-pane="ask" aria-label={t("ws.tab.ask")} className="flex h-full min-h-0 flex-col">
       <header className="px-4 pb-2 pt-4">
         <h2 className="text-lg font-semibold">{t("ask.title", { company })}</h2>
+        {STATIC && <p className="mt-1 text-sm text-muted">{t("static.chat.pick")}</p>}
       </header>
       <div ref={scroller} className="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pb-4" aria-live="off">
         {turns.length === 0 ? (

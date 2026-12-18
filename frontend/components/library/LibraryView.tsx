@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { LibraryChart } from "./LibraryChart";
 import { ErrorBlock } from "@/components/ui/ErrorBlock";
+import { STATIC } from "@/lib/api/client";
 import { useIpos } from "@/lib/api/hooks";
 import { filterSortIpos, type FilterKey, type SortKey } from "@/lib/library";
 import { useT } from "@/lib/useT";
@@ -77,7 +78,7 @@ export function LibraryView() {
     <div className="py-10 md:py-14">
       <header className="mb-8 max-w-2xl">
         <h1 className="text-3xl font-semibold tracking-tight">{t("lib.title")}</h1>
-        {data && <p className="mt-2 text-muted">{t("lib.sub", { n: data.length })}</p>}
+        {data && <p className="mt-2 text-muted">{t(STATIC ? "lib.sub.static" : "lib.sub", { n: data.length })}</p>}
       </header>
 
       <FirstVisitHint />
