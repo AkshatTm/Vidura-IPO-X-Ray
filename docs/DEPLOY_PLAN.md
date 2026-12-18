@@ -95,3 +95,16 @@ then `build_showcase.py` for the 10 showcase RHPs, and a dev server on :3000 in 
 Next: wait for analysis; `export_static_site.py`; `export_static_chat.py`; check the site in a browser;
 vercel.json build env; remove dailies lines from `.gitignore`; commit and push; connect Vercel and deploy;
 create the public HF repo `vidura-models`; update README, docs and the GitHub repo description link.
+
+### Update
+
+- Branch `deploy/static-showcase` is pushed (3 commits; exported data in `frontend/public/data/` is not committed yet).
+- Vercel project `vidura-ipo-xray` exists (team `akshattms-projects`, root `frontend`, linked to GitHub, nothing deployed).
+  Static mode is switched on by `frontend/vercel.json` (`build.env`).
+- Hugging Face: public repo `AkshatTm/vidura-models` created with its model card; the weights (student GGUF 2.4 GB,
+  classifier ONNX 0.7 GB) are not uploaded yet because this laptop has no HF token (`hf auth login` needed).
+- `AkshatTm/finsight-gpu-jobs` is a PUBLIC dataset and holds `phase4/handoff/data/bench_v1/keys` (benchmark answer keys),
+  gold eval data and training dumps. It should be made private in the HF settings.
+- The laptop has little memory to spare while the analysis runs (API 3.5 GB + model server 3 GB): do not start the dev
+  server, a build or the browser until it finishes. Run `preload.py --dir data/raw/final` then `build_showcase.py`
+  again if they were stopped (they resume).
