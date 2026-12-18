@@ -17,6 +17,8 @@ Vidura was the Mahabharata minister who saw danger early and said it plainly, ev
 
 > **Not investment advice.** Vidura summarises what a public filing discloses. It never says whether to apply, buy or sell, and never predicts a price or listing gain. The risk level describes the document, always with its reasons and a disclaimer; it is not a rating.
 
+**Live demo:** [vidura-ipo-xray.vercel.app](https://vidura-ipo-xray.vercel.app). A free, always-on showcase of reports prepared in advance on the author's laptop by Vidura's own models. Uploads and typed chat are switched off there (they need a server); [run it yourself](docs/getting-started/run.md) to analyse any document. **Models:** [AkshatTm/vidura-models on Hugging Face](https://huggingface.co/AkshatTm/vidura-models) (student GGUF and risk classifier).
+
 ![Vidura landing page: an X-ray lens over a real offer-document page](docs/screenshots/final/v2-landing.png)
 
 **Documentation:** [docs site](docs/index.md) · [install](docs/getting-started/install.md) · [run](docs/getting-started/run.md) · [read a report](docs/user-guide/reading-results.md) · [API guide](docs/reference/api-guide.md) · [FAQ](docs/faq.md)
