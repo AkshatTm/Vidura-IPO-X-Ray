@@ -108,3 +108,12 @@ create the public HF repo `vidura-models`; update README, docs and the GitHub re
 - The laptop has little memory to spare while the analysis runs (API 3.5 GB + model server 3 GB): do not start the dev
   server, a build or the browser until it finishes. Run `preload.py --dir data/raw/final` then `build_showcase.py`
   again if they were stopped (they resume).
+
+### First release (proposed ADR: exported JSON in git)
+
+The static site needs its data in the repository, so `frontend/public/data/` (about 4 MB of JSON written by
+`scripts/export_static_site.py`, never hand-edited) is committed. This is a documented exception to "never commit data".
+The first release has 10 analysed reports (offer documents) plus the 10 showcase IPOs' fact sheets. The remaining
+documents are not published yet; the analysis was paused (laptop memory), and re-running
+`scripts/preload.py --dir data/raw/final` then `scripts/export_static_site.py` adds them.
+Prepared chat answers (`scripts/export_static_chat.py`) are not in this release.

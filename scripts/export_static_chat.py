@@ -38,7 +38,9 @@ def write(rel: str, obj: object) -> None:
     path = OUT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n"
+        json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
 

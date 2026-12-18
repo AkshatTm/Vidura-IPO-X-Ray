@@ -3,7 +3,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { ErrorBlock } from "@/components/ui/ErrorBlock";
-import { apiGet, type Schemas } from "@/lib/api/client";
+import { apiGet, STATIC, type Schemas } from "@/lib/api/client";
 import { CacheBar } from "./CacheBar";
 import { ProcessingScreen } from "./ProcessingScreen";
 import { ReportView } from "./ReportView";
@@ -46,7 +46,7 @@ export function ReportPage({ docId }: { docId: string }) {
 
   const doc = q.data.doc;
   const stale = reanalysing || !!q.data.cache?.reanalysing;
-  const bar = (
+  const bar = STATIC ? null : (
     <CacheBar
       doc={doc}
       cache={q.data.cache}

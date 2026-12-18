@@ -53,7 +53,7 @@ describe("RISKS_PATH", () => {
 
 describe("filterRisks", () => {
   const all = page([
-    risk("r1", 1, { importance: 0.2, category: "legal", novelty: 0.05 }),
+    risk("r1", 1, { importance: 0.2, category: "legal_litigation", novelty: 0.05 }),
     risk("r2", 2, { importance: 0.9, title: "Customer concentration", novelty: 0.5 }),
     risk("r3", 3, { importance: null }),
   ]);
@@ -67,7 +67,7 @@ describe("filterRisks", () => {
     expect(out.risks.map((r) => r.rid)).toEqual(["r1", "r2", "r3"]);
   });
   it("filters by category, text and unusual-only", () => {
-    expect(filterRisks(all, new URLSearchParams({ category: "legal" }), 0.1).risks.map((r) => r.rid)).toEqual(["r1"]);
+    expect(filterRisks(all, new URLSearchParams({ category: "legal_litigation" }), 0.1).risks.map((r) => r.rid)).toEqual(["r1"]);
     expect(filterRisks(all, new URLSearchParams({ q: "concentration" }), 0.1).risks.map((r) => r.rid)).toEqual(["r2"]);
     expect(filterRisks(all, new URLSearchParams({ unusual_only: "true" }), 0.1).risks.map((r) => r.rid)).toEqual(["r1"]);
   });
