@@ -39,6 +39,9 @@ ALLOWED = {
     # ``/api/chat`` route, so the answers still go through the guard, verifier and ``respond``.
     "scripts/run_app.py",
     "scripts/smoke_local.py",
+    # Static showcase: records the product's own ``/api/chat`` stream (httpx ``.stream``) for the
+    # suggested questions, so each answer still went through the guard, verifier and ``respond``.
+    "scripts/export_static_chat.py",
 }
 
 

@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
   compress: false,
   // Real-API mode: the browser calls same-origin /api/*, Next forwards to FastAPI.
   async rewrites() {
-    if (process.env.NEXT_PUBLIC_USE_MOCKS === "1") return [];
+    if (process.env.NEXT_PUBLIC_USE_MOCKS === "1" || process.env.NEXT_PUBLIC_STATIC_SHOWCASE === "1") return [];
     return [{ source: "/api/:path*", destination: `${API_ORIGIN}/api/:path*` }];
   },
 };

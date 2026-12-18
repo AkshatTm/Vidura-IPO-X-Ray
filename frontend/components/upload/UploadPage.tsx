@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { STATIC } from "@/lib/api/client";
 import { useAuth } from "@/lib/auth/supabase";
+import { useStaticNotice } from "@/lib/staticNotice";
 import type { StringKey } from "@/lib/copy";
 import { useToast } from "@/lib/toast";
 import { rejectionFor, uploadDocument, UploadError, type UploadPhase } from "@/lib/upload";
@@ -22,7 +24,8 @@ export function UploadPage() {
   const [error, setError] = useState<string | null>(null);
   const [refusal, setRefusal] = useState<string | null>(null);
   const [lastFile, setLastFile] = useState<File | null>(null);
-  const paused = !limits.enabled || error === "uploads_disabled";
+  const paused = !STATIC && (!limits.enabled || error === "uploads_disabled");
+  const showNotice = useStaticNotice((s) => s.show);
 
   const onFile = async (file: File, analyseWithout = false) => {
     setError(null);
@@ -54,7 +57,13 @@ export function UploadPage() {
       <p className="mt-3 text-lg text-muted">{t("up.sub")}</p>
 
       <div className="mt-8">
-        <DropZone disabled={!user || paused} busy={phase !== null} maxMb={limits.max_mb} onFile={(f) => void onFile(f)} />
+        <DropZone
+          disabled={!STATIC && (!user || paused)}
+          busy={phase !== null}
+          maxMb={limits.max_mb}
+          onFile={(f) => void onFile(f)}
+          intercept={STATIC ? () => showNotice("upload") : undefined}
+        />
       </div>
 
       {phase && (
@@ -77,7 +86,14 @@ export function UploadPage() {
         </p>
       )}
 
-      {paused ? (
+      {STATIC ? (
+        <p className="mt-6 max-w-xl text-sm text-muted">
+          {t("static.upload.body")}{" "}
+          <Link href="/ipos" className="text-accent-ink underline underline-offset-2">
+            {t("static.browse")}
+          </Link>
+        </p>
+      ) : paused ? (
         <p className="mt-6 text-sm">
           {t("up.paused")}{" "}
           <Link href="/ipos" className="text-accent-ink underline underline-offset-2">
@@ -99,7 +115,7 @@ export function UploadPage() {
         limits.per_user_per_day < 100 && <p className="mt-6 text-sm text-muted">{t("up.limits", { n: limits.per_user_per_day })}</p>
       )}
 
-      <p className="mt-4 text-xs text-muted">{t("up.consent")}</p>
+      {!STATIC && <p className="mt-4 text-xs text-muted">{t("up.consent")}</p>}
 
       <details className="mt-8 rounded-[8px] border border-rule bg-surface p-4">
         <summary className="cursor-pointer text-sm font-medium">{t("up.where")}</summary>

@@ -1,5 +1,6 @@
 "use client";
 
+import { STATIC } from "@/lib/api/client";
 import { useT } from "@/lib/useT";
 
 const REPO = "https://github.com/AkshatTm/Vidura-IPO-X-Ray";
@@ -12,6 +13,7 @@ export function Footer() {
         <p className="text-base text-on-band">
           <strong className="font-semibold">{t("footer.notAdviceBold")}</strong> {t("footer.notAdviceRest")}
         </p>
+        {STATIC && <p>{t("static.footer")}</p>}
         <p>
           {t("footer.built")} · {t("footer.data")} ·{" "}
           <a href={REPO} target="_blank" rel="noreferrer" className="text-on-band underline underline-offset-2 hover:text-stamp">

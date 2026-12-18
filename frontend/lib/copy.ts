@@ -5,6 +5,7 @@ import { LANDING } from "./content/landing";
 import { LAB } from "./content/lab";
 import { PAGES } from "./content/pages";
 import { REPORT } from "./content/report";
+import { STATIC_COPY } from "./content/static";
 import { UPLOAD } from "./content/upload";
 
 const d = <T extends Record<string, string>>(x: T) => x;
@@ -15,6 +16,7 @@ export const STRINGS = d({
   ...LAB,
   ...UPLOAD,
   ...REPORT,
+  ...STATIC_COPY,
   // 3.1 navigation
   "nav.home": "Vidura",
   "nav.ipos": "IPOs",

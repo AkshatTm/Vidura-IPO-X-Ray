@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "@phosphor-icons/react";
+import { STATIC } from "@/lib/api/client";
 import { useUi } from "@/lib/store";
 import { useT } from "@/lib/useT";
 import { useHealth } from "./HealthDot";
@@ -10,7 +11,7 @@ export function ColdStartBanner() {
   const { state } = useHealth();
   const dismissed = useUi((s) => s.coldBannerDismissed);
   const dismiss = useUi((s) => s.dismissColdBanner);
-  if (state !== "warming" || dismissed) return null;
+  if (STATIC || state !== "warming" || dismissed) return null;
   return (
     <div role="status" className="border-b border-rule bg-surface-2">
       <div className="mx-auto flex max-w-[1120px] items-start justify-between gap-3 px-4 py-2 text-sm md:px-6">

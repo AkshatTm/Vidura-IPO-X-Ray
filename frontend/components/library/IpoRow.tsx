@@ -4,8 +4,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
 import { apiGet, type Schemas } from "@/lib/api/client";
-import { formatMoney, formatMonthYear, formatRupee } from "@/lib/format";
-import type { Ipo } from "@/lib/library";
+import { formatDate, formatMoney, formatMonthYear, formatRupee } from "@/lib/format";
+import { isDraft, type Ipo } from "@/lib/library";
 import { useXray } from "@/lib/api/hooks";
 import { fieldById, resolveField } from "@/lib/xray";
 import { useT } from "@/lib/useT";
@@ -46,7 +46,9 @@ export function IpoRow({ ipo }: { ipo: Ipo }) {
   const qc = useQueryClient();
   const [peek, setPeek] = useState(false);
 
+  const isReport = ipo.kind === "report";
   const warm = () => {
+    if (isReport) return;
     setPeek(true);
     void qc.prefetchQuery({
       queryKey: ["xray", ipo.id],
@@ -63,7 +65,7 @@ export function IpoRow({ ipo }: { ipo: Ipo }) {
       onBlurCapture={() => setPeek(false)}
     >
       <Link
-        href={`/ipos/${ipo.id}`}
+        href={isReport ? `/reports/${ipo.id}` : `/ipos/${ipo.id}`}
         className="grid gap-x-8 gap-y-3 rounded-[6px] px-2 py-5 hover:bg-surface-2 md:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.5fr)_5.5rem] md:items-center"
       >
         <div className="flex min-w-0 items-center gap-3">
@@ -73,10 +75,22 @@ export function IpoRow({ ipo }: { ipo: Ipo }) {
           <div className="min-w-0">
             <h2 className="truncate text-xl font-semibold tracking-tight">{ipo.company}</h2>
             {ipo.sector && <p className="text-sm text-muted">{ipo.sector}</p>}
+            {isDraft(ipo) && (
+              <p className="mt-0.5 text-sm text-muted">
+                <span className="mr-2 rounded-[4px] border border-rule px-1.5 py-px text-xs font-medium text-text">{t("lib.draftBadge")}</span>
+                {t("lib.draftNote")}
+              </p>
+            )}
           </div>
         </div>
         <p className="text-sm text-muted">
-          {ipo.listing_date ? t("lib.listed", { month: formatMonthYear(ipo.listing_date) }) : ""}
+          {isReport && ipo.doc_type
+            ? ipo.doc_date
+              ? t("lib.docDated", { kind: t(`lib.doc.${ipo.doc_type}`), date: formatDate(ipo.doc_date) })
+              : t("lib.docUndated", { kind: t(`lib.doc.${ipo.doc_type}`) })
+            : ipo.listing_date
+              ? t("lib.listed", { month: formatMonthYear(ipo.listing_date) })
+              : ""}
         </p>
         <div>
           <p className="text-xs text-muted">{t("lib.issueSize")}</p>
@@ -87,7 +101,7 @@ export function IpoRow({ ipo }: { ipo: Ipo }) {
         <FreshOfsBar ipo={ipo} />
         <p className="text-sm text-muted md:text-right">{t("lib.pages", { n: ipo.rhp_pages })}</p>
       </Link>
-      {ipo.report_doc_id && (
+      {!isReport && ipo.report_doc_id && (
         <Link href={`/reports/${ipo.report_doc_id}`} className="absolute bottom-2 right-2 rounded-[4px] border border-rule px-2 py-0.5 text-xs hover:bg-surface-2">
           {t("lib.report")}
         </Link>

@@ -1,6 +1,20 @@
 import type { Schemas } from "@/lib/api/client";
 
-export type Ipo = Schemas["IpoSummary"];
+export type DocKind = "rhp" | "prospectus" | "drhp" | "udrhp";
+/**
+ * One row of the library. The ten showcase IPOs come from `/api/ipos`. In the static site every other
+ * analysed document is added with `kind: "report"`: it opens its report (not the workspace) and shows
+ * which document it is and when that document is dated (`doc_date`, ISO) instead of a listing month.
+ */
+export type Ipo = Schemas["IpoSummary"] & {
+  kind?: "report";
+  doc_type?: DocKind;
+  doc_date?: string | null;
+};
+
+/** The date a row sorts and is labelled by: listing date for showcase IPOs, document date otherwise. */
+export const rowDate = (i: Ipo): string => i.listing_date ?? i.doc_date ?? "";
+export const isDraft = (i: Ipo) => i.doc_type === "drhp" || i.doc_type === "udrhp";
 export type SortKey = "newest" | "largest" | "az";
 export type FilterKey = "all" | "fresh" | "ofs";
 
@@ -32,7 +46,7 @@ export function filterSortIpos(
     return true;
   });
   const cmp: Record<SortKey, (a: Ipo, b: Ipo) => number> = {
-    newest: (a, b) => (b.listing_date ?? "").localeCompare(a.listing_date ?? ""),
+    newest: (a, b) => rowDate(b).localeCompare(rowDate(a)),
     largest: (a, b) => num(b.issue_size_inr) - num(a.issue_size_inr),
     az: (a, b) => a.company.localeCompare(b.company, "en", { sensitivity: "base" }),
   };

@@ -1,5 +1,6 @@
 import type { Schemas } from "@/lib/api/client";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, STATIC } from "@/lib/api/client";
+import { questionKey } from "@/lib/api/static";
 
 type S = Schemas;
 
@@ -76,11 +77,45 @@ export function toChatEvent(m: RawSse): ChatEvent | null {
   }
 }
 
+/** Prepared answers of one IPO (`/data/chat/<ipo>.json`): the recorded events of the real chat, by question. */
+export type CannedChat = Record<string, ChatEvent[]>;
+
+const cannedCache = new Map<string, Promise<CannedChat>>();
+
+/** Loads (once) the prepared answers of an IPO; an IPO without any gives `{}`. */
+export function loadCanned(ipoId: string): Promise<CannedChat> {
+  let p = cannedCache.get(ipoId);
+  if (!p) {
+    p = fetch(`/data/chat/${ipoId}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<CannedChat>) : {}))
+      .catch(() => ({}));
+    cannedCache.set(ipoId, p);
+  }
+  return p;
+}
+
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Static site: replay the recorded events at a readable pace (tokens fast, stages slower). */
+async function* replayCanned(req: S["ChatRequest"], signal?: AbortSignal): AsyncGenerator<ChatEvent> {
+  const events = (await loadCanned(req.ipo_id))[questionKey(req.question)];
+  if (!events) throw new ApiError("static_demo", "No prepared answer for this question.", 404);
+  for (const ev of events) {
+    if (signal?.aborted) return;
+    await sleep(ev.event === "token" ? 12 : ev.event === "stage" ? 220 : 60);
+    yield ev;
+  }
+}
+
 /** POST /api/chat and yield typed events as they arrive. Throws ApiError for HTTP errors. */
 export async function* streamChat(
   req: S["ChatRequest"],
   signal?: AbortSignal,
 ): AsyncGenerator<ChatEvent> {
+  if (STATIC) {
+    yield* replayCanned(req, signal);
+    return;
+  }
   let res: Response;
   try {
     res = await fetch("/api/chat", {

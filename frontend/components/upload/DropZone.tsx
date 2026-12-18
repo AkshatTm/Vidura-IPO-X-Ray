@@ -5,7 +5,7 @@ import { useRef, useState, type DragEvent } from "react";
 import { useT } from "@/lib/useT";
 
 /** Drag-and-drop or click to pick one PDF (B05 §3). Disabled when signed out or paused. */
-export function DropZone({ disabled, busy, maxMb, onFile }: { disabled: boolean; busy: boolean; maxMb: number; onFile: (f: File) => void }) {
+export function DropZone({ disabled, busy, maxMb, onFile, intercept }: { disabled: boolean; busy: boolean; maxMb: number; onFile: (f: File) => void; intercept?: () => void }) {
   const { t } = useT();
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -14,6 +14,7 @@ export function DropZone({ disabled, busy, maxMb, onFile }: { disabled: boolean;
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
     setOver(false);
+    if (intercept) return intercept();
     const f = e.dataTransfer.files?.[0];
     if (f && !off) onFile(f);
   };
@@ -37,7 +38,7 @@ export function DropZone({ disabled, busy, maxMb, onFile }: { disabled: boolean;
         <button
           type="button"
           disabled={off}
-          onClick={() => input.current?.click()}
+          onClick={() => (intercept ? intercept() : input.current?.click())}
           className="font-semibold text-accent-ink underline underline-offset-2 disabled:cursor-not-allowed"
         >
           {t("up.choose")}
