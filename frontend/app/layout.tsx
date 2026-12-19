@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "@/components/Providers";
 import { AppShell } from "@/components/shell/AppShell";
 import "./globals.css";
 
-const body = Schibsted_Grotesk({
+// Self-hosted variable fonts (SIL OFL, see app/fonts/LICENSE-*.txt). They used to come from
+// next/font/google, which fetches from Google at dev-server start and made the CI e2e job flaky.
+const body = localFont({
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  src: [{ path: "./fonts/SchibstedGrotesk-latin.woff2", weight: "400 800", style: "normal" }],
 });
-const code = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"], weight: ["400", "500"] });
+const code = localFont({
+  variable: "--font-code",
+  display: "swap",
+  src: [{ path: "./fonts/JetBrainsMono-latin.woff2", weight: "100 800", style: "normal" }],
+});
 
 export const metadata: Metadata = {
   openGraph: {
