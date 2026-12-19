@@ -1,7 +1,14 @@
 Vidura — licences and data notices
 
 Code
-  MIT License (see LICENSE). Copyright (c) 2026 Akshat Tomar.
+  Copyright (c) 2026 Akshat Tomar.
+  GNU Affero General Public License, version 3 only (see LICENSE). If you share a copy or run a
+  changed version as a network service, keep this notice and offer your source under the same licence.
+  Versions published before 19 December 2026 were released under the MIT License.
+
+Third-party code
+  Packages listed in pyproject.toml and frontend/package.json keep their own licences, among them
+  PyMuPDF (AGPL-3.0) and GSAP (GreenSock standard licence).
 
 Third-party models (downloaded from Hugging Face; each keeps its own licence)
   Qwen/Qwen3-4B-Instruct-2507        Apache-2.0    base of the plain-English student (LoRA)

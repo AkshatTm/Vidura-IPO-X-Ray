@@ -13,8 +13,16 @@ Tailwind CSS 4. Versions are pinned in `frontend/package.json`.
 | `/upload` | `app/upload/page.tsx` | Upload, model check, Analysing screen |
 | `/reports/[doc_id]` | `app/reports/[doc_id]/page.tsx` | Report: Overview, Financials, Red flags, Risks, Compare |
 | `/me/uploads` | `app/me/uploads/page.tsx` | My uploads |
-| `/lab` | `app/lab/page.tsx` | Model Lab |
-| `/how-it-works`, `/about` | `app/how-it-works`, `app/about` | Static pages |
+| `/how-it-works` | `app/how-it-works/page.tsx` | What happens to an upload and to a question |
+| `/build` | `app/build/page.tsx` | How I built it: labels, training, compute units, AI agents |
+| `/lab` | `app/lab/page.tsx` | Models: the three fine-tuned models, then every result |
+| `/about` | `app/about/page.tsx` | Who made it, contact, limits, licences |
+
+Any other address shows `app/not-found.tsx`. The last four share `components/story/`. `ScrollStage` pins a Three.js scene (`components/three/`) while the
+text scrolls over it. With reduced motion or without WebGL the same text is a plain list and no canvas loads.
+The diagrams are the Mermaid blocks of [How it was built](../how-it-was-built.md), turned into SVG by
+`pnpm diagrams`, so no Mermaid code reaches the browser. Their numbers come from
+`lib/content/buildStats.json`, written by `scripts/build_story.py` from `eval_results/`.
 
 ## Data
 

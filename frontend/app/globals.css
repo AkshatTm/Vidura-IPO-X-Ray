@@ -477,3 +477,47 @@ html.lenis body {
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
+
+/* Mermaid diagrams, rendered ahead of time by `pnpm diagrams` (components/story/Diagram.tsx). */
+.diagram {
+  --dg-fill: var(--surface);
+  --dg-line: var(--text);
+  --dg-text: var(--text);
+  --dg-edge: var(--stamp);
+  --dg-label: var(--bg);
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.diagram svg text {
+  font-family: var(--font-sans);
+}
+/* Rounded boxes are the fine-tuned models. */
+.diagram .node.model rect {
+  fill: var(--stamp);
+  stroke: var(--stamp);
+}
+.diagram .node.model text {
+  fill: var(--on-accent);
+}
+
+/* A text link with a finger-sized hit area. */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: "";
+  position: absolute;
+  inset: -11px 0;
+}
+
+/* Models page: the facts card beside a model */
+.model-card {
+  transition: opacity 160ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+  }
+}

@@ -13,6 +13,8 @@ type Rec = Record<string, unknown>;
 
 const isRec = (x: unknown): x is Rec => typeof x === "object" && x !== null;
 
+const NAMES: Record<string, string> = { rules_v1: "Rules", student: "Student" };
+
 /** `mean (low–high)` as percentages, or an en dash when the system has no such score. */
 function score(x: unknown): string {
   if (!isRec(x) || typeof x.mean !== "number") return "–";
@@ -38,7 +40,7 @@ export function LabBench() {
         rows={systems.map(([name, v]) => ({
           key: name,
           cells: [
-            name,
+            NAMES[name] ?? name,
             score(part(v, "A", "nvm")),
             score(part(v, "B", "status_accuracy")),
             score(part(v, "C", "correct_answerable")),

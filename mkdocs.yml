@@ -85,6 +85,7 @@ validation:
 
 nav:
   - Home: index.md
+  - How it was built: how-it-was-built.md
   - Getting started:
       - Install: getting-started/install.md
       - Run Vidura (start.bat): getting-started/run.md

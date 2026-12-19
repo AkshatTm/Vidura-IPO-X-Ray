@@ -1,6 +1,6 @@
 # Datasheet — teacher outputs (M5, B2.3)
 
-Status: **Phase 3 (C2.3): teacher chosen (Gemma-4-31B-it), full run pending.** Source text is the `train` + `dev` slices of the Phase 3 split (corpus 2009–2023 plus 2024+ offer documents): 12,000 risks with at most 35 per company (C2.1); the teacher was chosen by the bake-off (C-ADR-05). The numbers in the generated block below come from `eval_results/teacher_quality.json`, never typed by hand.
+Status: **Phase 3 (C2.3): teacher chosen (Gemma-4-31B-it), full run done.** Source text is the `train` + `dev` slices of the Phase 3 split (corpus 2009–2023 plus 2024+ offer documents): 12,000 risks with at most 35 per company (C2.1); the teacher was chosen by the bake-off (C-ADR-05). The numbers in the generated block below come from `eval_results/teacher_quality.json`, never typed by hand.
 
 ## Run result
 
