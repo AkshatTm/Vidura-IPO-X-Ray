@@ -4,6 +4,15 @@ All notable changes to FinSight. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Added
+
+- "How I built it" page (`/build`) and `docs/how-it-was-built.md`: where the labels came from, the three fine-tuned transformers, the cost in Colab compute units and how the AI agents worked in parallel. `scripts/build_story.py` writes the numbers from `eval_results/` and `pnpm diagrams` renders the Mermaid charts.
+- How it works, Models (was Model Lab) and About rebuilt, with scroll-driven 3D scenes that fall back to plain text.
+
+### Fixed
+
+- The Models page left the fine-tuned risk classifier out of its own results table.
+
 ### Changed
 
 - The project is now called Vidura (formerly FinSight). Python package `vidura`, environment prefix `VIDURA_` (the old `FINSIGHT_*` names still work), repository `Vidura-IPO-X-Ray`. External IDs such as the Hugging Face repos keep their old names; see `docs/operations/legacy-names.md`.

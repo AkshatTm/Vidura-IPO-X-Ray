@@ -13,6 +13,7 @@ import { ThemeToggle } from "./Toggles";
 const LINKS: { href: string; key: StringKey }[] = [
   { href: "/ipos", key: "nav.ipos" },
   { href: "/how-it-works", key: "nav.how" },
+  { href: "/build", key: "nav.build" },
   { href: "/lab", key: "nav.lab" },
   { href: "/about", key: "nav.about" },
 ];
@@ -48,13 +49,21 @@ function Wordmark({ onInk }: { onInk: boolean }) {
   );
 }
 
-/** True while the home page's hero is still under the bar. */
-function useOverHero(home: boolean): boolean {
+/** Pages that open on an ink section. All but the home page have more of them further down. */
+const INK_PAGES = new Set(["/", "/how-it-works", "/build", "/lab", "/about"]);
+
+/** True while an ink section is under the bar. On the home page only the hero counts. */
+function useOverInk(path: string): boolean {
+  const ink = INK_PAGES.has(path);
   const [over, setOver] = useState(true);
   useEffect(() => {
-    if (!home) return;
-    const hero = document.querySelector("main section");
-    const update = () => setOver(!hero || hero.getBoundingClientRect().bottom > 56);
+    if (!ink) return;
+    const bands = Array.from(document.querySelectorAll(path === "/" ? "main section:first-of-type" : "main section.bg-band")).slice(0, path === "/" ? 1 : undefined);
+    const under = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= 66 && r.bottom > 56;
+    };
+    const update = () => setOver(window.scrollY < 8 || !bands.length || bands.some(under));
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -62,14 +71,14 @@ function useOverHero(home: boolean): boolean {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [home]);
-  return home && over;
+  }, [ink, path]);
+  return ink && over;
 }
 
 export function NavBar() {
   const { t } = useT();
   const path = usePathname();
-  const band = useOverHero(path === "/");
+  const band = useOverInk(path);
   // The menu is open only for the route it was opened on, so navigating closes it.
   const [openFor, setOpenFor] = useState<string | null>(null);
   const open = openFor === path;

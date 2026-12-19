@@ -4,8 +4,6 @@
 type Entry = string;
 
 export const LAB = {
-  "lab.title": "Model Lab",
-  "lab.intro": "Vidura was tested on IPOs it never saw during training. These are the results, including where it falls short.",
   "lab.shows": "What this shows",
   "lab.missing": "No results for this section on this machine yet.",
 
@@ -106,7 +104,7 @@ export const LAB = {
   "labb.chk.col.pred": "Vidura",
 
   "labb.clf.h": "Sorting risks into categories",
-  "labb.clf.shows": "Four ways of putting each risk in one of ten categories, from a word-count baseline to the large model that made the training labels, scored on risks labelled by hand.",
+  "labb.clf.shows": "A word-count baseline against the fine-tuned classifier. Both put each risk in one of ten categories, scored on risks labelled by hand.",
   "labb.clf.col.model": "Model",
   "labb.clf.col.f1": "Macro-F1",
   "labb.clf.col.n": "Risks",

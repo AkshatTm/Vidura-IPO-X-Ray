@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/motion/Reveal";
 
-/** One Lab section: heading, the "What this shows" line, then the content. */
+/** One results section: heading and the "what this shows" line stay in view on the left while the content scrolls. */
 export function LabFrame({ id, heading, shows, children }: { id: string; heading: string; shows: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="mt-14 max-w-4xl">
-      <h2 id={`${id}-h`} className="text-xl font-semibold">{heading}</h2>
-      <p className="mt-2 max-w-2xl text-muted">{shows}</p>
-      <div className="mt-6">{children}</div>
+    <section id={id} aria-labelledby={`${id}-h`} className="grid scroll-mt-20 gap-x-14 gap-y-6 border-t border-rule py-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:py-14">
+      <div className="md:sticky md:top-24 md:self-start">
+        <h3 id={`${id}-h`} className="text-2xl font-semibold tracking-tight">{heading}</h3>
+        <p className="mt-2 text-muted">{shows}</p>
+      </div>
+      <Reveal className="min-w-0">{children}</Reveal>
     </section>
   );
 }
