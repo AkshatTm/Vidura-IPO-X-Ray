@@ -33,8 +33,7 @@ test("overview → red flags tab → risks: filter, explain, search", async ({ p
   await page.getByRole("searchbox", { name: "Search risks" }).fill("Synthetic risk 12:");
   await expect(page.locator("li[id^=risk-]")).toHaveCount(1);
 
-  await page.getByRole("tab", { name: "Compare" }).click();
-  await expect(page.getByRole("heading", { name: "How it compares" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Compare" })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
