@@ -7,11 +7,11 @@ Tailwind CSS 4. Versions are pinned in `frontend/package.json`.
 
 | Route | File | Screen |
 | --- | --- | --- |
-| `/` | `app/page.tsx` | Home: hero with an animated reel (a made-up prospectus page is read, the total issue size is pulled out and checked), how it works, stats |
-| `/ipos` | `app/ipos/page.tsx` | Library of the 10 showcase IPOs |
+| `/` | `app/page.tsx` | Home: 3D hero (an offer document being scanned), what an IPO is, a lakh and crore demo, how it works, stats |
+| `/ipos` | `app/ipos/page.tsx` | Library: the 10 showcase IPOs, plus the exported reports on the showcase site |
 | `/ipos/[id]` | `app/ipos/[id]/page.tsx` | Workspace: facts, document pages, chat (`id` is an `ipo_id` or an upload's `doc_id`) |
 | `/upload` | `app/upload/page.tsx` | Upload, model check, Analysing screen |
-| `/reports/[doc_id]` | `app/reports/[doc_id]/page.tsx` | Report: Overview, Financials, Red flags, Risks, Compare |
+| `/reports/[doc_id]` | `app/reports/[doc_id]/page.tsx` | Report: Overview, Financials, Red flags, Risks |
 | `/me/uploads` | `app/me/uploads/page.tsx` | My uploads |
 | `/how-it-works` | `app/how-it-works/page.tsx` | What happens to an upload and to a question |
 | `/build` | `app/build/page.tsx` | How I built it: labels, training, compute units, AI agents |
@@ -36,6 +36,19 @@ The diagrams are the Mermaid blocks of [How it was built](../how-it-was-built.md
 - **Streams**: the Analysing page and the chat read server-sent events (`lib/sse.ts`, `lib/jobs.ts`,
   `lib/chat.ts`), resuming with `Last-Event-ID`.
 
+## Static showcase
+
+With `NEXT_PUBLIC_STATIC_SHOWCASE=1` (set in `frontend/vercel.json`) the app needs no API. `apiGet` reads
+`/data/<path>.json` from `frontend/public/data/`, which `scripts/export_static_site.py` writes. Anything that
+would change data shows a note saying why it is off. The ready questions replay recorded chat events
+(`scripts/export_static_chat.py`), and `lib/pdfs.ts` links each document to its PDF on Google Drive.
+
+## 3D and device speed
+
+`lib/perf/perf.ts` times a short WebGL test behind the loading screen and picks a tier. Only a weak device
+(`low`: under 20 frames per second, data saver on, or 1 GB of memory or less) loses the 3D scenes; the hero
+is tried again later if the first result was poor. Reduced motion skips the test and uses still images.
+
 ## Mocks
 
 With `NEXT_PUBLIC_USE_MOCKS=1`, Mock Service Worker answers every API call from `frontend/mocks/`
@@ -46,17 +59,18 @@ tests and the default Playwright run use the same mocks.
 ## Design tokens
 
 Colours, shadows and easing are CSS variables in `frontend/app/globals.css`, with a light and a dark set
-("Charcoal & Saffron"):
+("Ink & Vermilion"):
 
 | Token | Light | Use |
 | --- | --- | --- |
-| `--bg`, `--surface` | `#faf8f4`, `#ffffff` | page and card backgrounds |
-| `--text`, `--text-muted` | `#1a1a1a`, `#6b6459` | body text |
-| `--stamp` | `#e2591b` | saffron accent: primary buttons, active tab, charts |
-| `--band`, `--on-band` | `#17161a`, `#f5f1ea` | charcoal hero band |
-| `--ok`, `--query`, `--bad` | `#1f8a5b`, `#c9a227`, `#c0262d` | ✅ / ⚠️ / ❌ and OK / Watch / Concern |
+| `--bg`, `--surface` | `#f3f0ea`, `#fbfaf7` | page and card backgrounds |
+| `--text`, `--text-muted` | `#131216`, `#5f5c64` | body text |
+| `--stamp` | `#e2591b` | vermilion accent: primary buttons, active tab, charts |
+| `--band`, `--on-band` | `#0d0c10`, `#f5f1ea` | ink bands: hero and footer |
+| `--ok`, `--query`, `--bad` | `#1f8a5b`, `#b8890c`, `#c0262d` | ✅ / ⚠️ / ❌ and OK / Watch / Concern |
 
-The typeface is Inter (`next/font/google`). Charts use Recharts; motion uses Motion; icons are Phosphor.
+The typefaces are Schibsted Grotesk and JetBrains Mono (`next/font/google`). Charts use Recharts; motion uses
+GSAP, Lenis and Motion; 3D uses Three.js with React Three Fiber; icons are Phosphor.
 
 ## Copy
 

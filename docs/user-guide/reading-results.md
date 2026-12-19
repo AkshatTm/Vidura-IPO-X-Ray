@@ -20,9 +20,9 @@ How it is worked out ([configs/risklevel.yaml](../reference/risklevel.md), B-ADR
    The same kind of event about a promoter, a director or a group company is shown under Serious
    findings but does not force High (C-ADR-26).
 
-Example from the screenshot: Jio Platforms decided 7 of 13 checks, so 7 × 2 + 4 = 18 points were
-possible; it scored 5 (5 / 18 = 0.278), which is Low. Before C-ADR-26 the SEBI order on its promoter
-(page 472) forced High.
+Example from the screenshot: the Jio Platforms prospectus decided 9 of 13 checks, so 9 × 2 + 4 = 22 points
+were possible; it scored 5 (5 / 22 = 0.227), which is Low. Before C-ADR-26 the order on its promoter
+(page 477) forced High.
 
 The old line "more disclosed risk than X % of past IPOs" is hidden: it tracked document length, so long
 RHPs always looked riskier (C-ADR-28).

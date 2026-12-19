@@ -34,7 +34,8 @@ Training data
 
 Fine-tuned weights
   Weights fine-tuned on CC BY-NC-SA data inherit those terms. No weights are committed to
-  this repository, and they are not released as a public model.
+  this repository. The plain-English student (GGUF) and the risk classifier (ONNX) are
+  published for non-commercial use at https://huggingface.co/AkshatTm/vidura-models.
 
 Documents
   Red Herring Prospectuses and final Prospectuses are public regulatory filings

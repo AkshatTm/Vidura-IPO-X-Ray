@@ -2,7 +2,7 @@
 
 # Compare: past-IPO reference
 
-The Compare tab places four numbers among past IPOs ("Higher than p% of past IPOs"). This is a fact about the distribution, not a judgement.
+The compare stage places four numbers among past IPOs ("Higher than p% of past IPOs"). This is a fact about the distribution, not a judgement.
 
 !!! warning "Provisional"
     The reference values below are placeholders made up for development, not measured. A local run over 2018–2023 IPOs replaces them.

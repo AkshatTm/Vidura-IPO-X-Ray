@@ -7,7 +7,7 @@
 | 1.1 (latest `main`) | yes |
 | older tags | no (kept for the record) |
 
-Vidura runs on the user's own machine; there is no hosted deployment.
+Vidura runs on the user's own machine. The public site ([vidura-ipo-xray.vercel.app](https://vidura-ipo-xray.vercel.app)) is static: it serves finished results as files and has no API, database, uploads or accounts.
 
 ## Reporting a problem
 

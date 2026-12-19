@@ -16,6 +16,12 @@ Everything is in the `data/` folder of your copy of the repository. Nothing is s
 
 There are no accounts on the laptop: every upload belongs to one local user. The code still contains an optional Supabase sign-in, which is off; with it off no email or account id is stored.
 
+## The public showcase
+
+[vidura-ipo-xray.vercel.app](https://vidura-ipo-xray.vercel.app) is a read-only site. It has no accounts, uploads or typed chat, so it collects no documents or questions from you. Vercel hosts it and, like any web host, processes ordinary request data such as your IP address. If you open an original PDF there, Google Drive serves it under Google's own privacy terms and may set its own cookies. The site keeps a few display choices, such as the theme, in your browser.
+
+The rest of this page is about the copy you run yourself.
+
 ## What Vidura never does
 
 - Send your documents, questions or results anywhere. Models run locally (Ollama, ONNX Runtime, PyTorch); they are downloaded once from Hugging Face.

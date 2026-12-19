@@ -20,7 +20,7 @@ still work as a permanent fallback; the `VIDURA_*` name wins. See
 | `AkshatTm/finsight-simplify`, `AkshatTm/finsight-advice` | Hugging Face repos | Fetched by ID |
 | `AkshatTm/finsight-x` and the other `finsight-*` repo examples in scripts and docs | Hugging Face | Same reason; placeholders in examples follow the real naming |
 | `finsight-student:q4` (and other `finsight-student*` tags) | Ollama model tag, `configs/config.yaml`, `deploy/ollama/Modelfile.student` | Models already created locally under this tag; renaming needs `ollama cp` and a config change |
-| `finsight-gpu-jobs` (`AkshatTm/finsight-gpu-jobs`) | Google Cloud job/bucket resource named in the operations docs | Real cloud resource; unused before C5.1 |
+| `AkshatTm/finsight-gpu-jobs` | Hugging Face private dataset repo used to exchange Colab jobs | `scripts/gpu_jobs.py` targets this ID; the published models are in `AkshatTm/vidura-models` |
 | `finsight-db-url`, `finsight-api` | Google Cloud secret and service names; `finsight-api` is also the Docker image name in `Dockerfile` | Real resource names; the image tag in the build and run commands must match what is deployed |
 | `finsight-ci` | Throwaway Postgres password in `.github/workflows/backend.yml` | A CI-only value, not a brand |
 | `finsight-weaklabel`, `finsight-weaklabel-v3`, `finsight-teacher-risks`, `finsight-teacher-pilot`, `finsight-teacher-smoke` | Kaggle dataset slugs | Private datasets that Kaggle notebooks mount by slug |

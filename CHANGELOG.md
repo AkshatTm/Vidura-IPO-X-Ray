@@ -6,6 +6,10 @@ All notable changes to FinSight. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- Live demo at [vidura-ipo-xray.vercel.app](https://vidura-ipo-xray.vercel.app): a static showcase of 41 IPO documents (31 full reports, 10 showcase IPOs with prepared chat answers). `scripts/export_static_site.py` and `scripts/export_static_chat.py` write its data; uploads and typed chat are off there.
+- The plain-English student and the risk classifier are public, for non-commercial use, at [AkshatTm/vidura-models](https://huggingface.co/AkshatTm/vidura-models).
+- **View the original PDF** on the live demo, served from Google Drive.
+- A loading screen that tests how fast the device draws 3D and turns scenes off on weak ones, and a loading state when a report opens.
 - "How I built it" page (`/build`) and `docs/how-it-was-built.md`: where the labels came from, the three fine-tuned transformers, the cost in Colab compute units and how the AI agents worked in parallel. `scripts/build_story.py` writes the numbers from `eval_results/` and `pnpm diagrams` renders the Mermaid charts.
 - How it works, Models (was Model Lab) and About rebuilt, with scroll-driven 3D scenes that fall back to plain text.
 - The Models page explains knowledge distillation, lists every other model and method, and shows how each model was trained when you point at it. About tells where the name Vidura comes from.
@@ -13,12 +17,21 @@ All notable changes to FinSight. The format follows [Keep a Changelog](https://k
 
 ### Changed
 
+- The "Ink & Vermilion" redesign of the web app, with a 3D hero. New screenshots in the README and the docs.
+- Risks with a plain-English version come first; the risk level card shows the gauge, the points and the disclaimer.
 - The code licence is now GNU AGPL 3.0 (was MIT).
 - The project is now called Vidura (formerly FinSight). Python package `vidura`, environment prefix `VIDURA_` (the old `FINSIGHT_*` names still work), repository `Vidura-IPO-X-Ray`. External IDs such as the Hugging Face repos keep their old names; see `docs/operations/legacy-names.md`.
+
+### Removed
+
+- The Compare tab. The peers are still read and served by the API.
+- The Sign in with Google line: there are no accounts.
 
 ### Fixed
 
 - The Models page left the fine-tuned risk classifier out of its own results table.
+- Side drawers were cut off inside the report column; they now cover the full height of the window.
+- Risk cards no longer print the internal sort weight as a score out of 100.
 
 ## [1.1] — 2026-11-07
 

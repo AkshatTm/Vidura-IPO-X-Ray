@@ -13,7 +13,8 @@ metrics: [f1]
 !!! info "Status in v1.1"
     **Shipped:** seed 42 of the base model, exported to ONNX fp32 and run on the CPU in the upload
     stage `risks_scored` (`models/risk_classifier/onnx/`). It gives each risk a category and a
-    seriousness band. Not adopted: DeBERTa-v3-large and the int8 export (below). The other seeds are
+    seriousness band. Public, for non-commercial use, at
+    [AkshatTm/vidura-models](https://huggingface.co/AkshatTm/vidura-models). Not adopted: DeBERTa-v3-large and the int8 export (below). The other seeds are
     kept in the private `AkshatTm/finsight-weights-archive` repo (see [Operations](../operations/index.md#model-weights-and-the-archive)).
 
 - **Base model:** `microsoft/deberta-v3-base` (MIT), fine-tuned for 10-way sequence classification; served as ONNX (fp32) on the CPU

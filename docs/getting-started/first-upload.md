@@ -3,7 +3,9 @@
 With Vidura running ([Run Vidura](run.md)), open <http://localhost:3000> and click
 **Analyse a document**.
 
-![The upload page](../screenshots/final/v2-upload.png)
+![The upload page](../screenshots/final/v3-upload.webp)
+
+Uploading needs the app on your own machine; on the [live demo](https://vidura-ipo-xray.vercel.app) this page explains that instead.
 
 ## 1. Pick a document
 
@@ -31,7 +33,7 @@ risk scoring (about 100 s) and the search index (about 110 s)
 
 ## 3. Read the report
 
-The report has five tabs (Overview, Financials, Red flags, Risks, Compare) and a link to **Facts, pages
+The report has four tabs (Overview, Financials, Red flags, Risks) and a link to **Facts, pages
 and Ask**, the workspace with the PDF pages and the chat. [Pages and tabs](../user-guide/index.md)
 explains each one and [Reading the results](../user-guide/reading-results.md) explains the risk level,
 the red-flag statuses and the page citations.

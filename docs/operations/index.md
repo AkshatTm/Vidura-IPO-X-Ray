@@ -74,21 +74,36 @@ made one such backup before purging blank and outdated analyses: `data/backup_20
 
 | Weights | Where they live | Restore |
 | --- | --- | --- |
-| Student GGUF (used) | Hugging Face dataset `AkshatTm/finsight-gpu-jobs`, `student/out/simplifier-q4_k_m.gguf` | `hf download AkshatTm/finsight-gpu-jobs student/out/simplifier-q4_k_m.gguf --repo-type dataset --local-dir models/_dl` |
-| Classifier ONNX (used), reranker ONNX int8, extractor v1 seed 2026 | the laptop's `models/` only | copy from the laptop; no published copy |
+| Student GGUF (used) | public model repo [`AkshatTm/vidura-models`](https://huggingface.co/AkshatTm/vidura-models), `student/` | `hf download AkshatTm/vidura-models student/simplifier-q4_k_m.gguf --local-dir models` |
+| Classifier ONNX (used) | the same repo, `risk_classifier/` | see [Install](../getting-started/install.md#3-model-files) |
+| Reranker ONNX int8, extractor v1 seed 2026 | the laptop's `models/` only | copy from the laptop; no published copy |
 | Training-time weights not used by the app (other classifier and extractor seeds, extractor v2, fp32 reranker) | private model repo `AkshatTm/finsight-weights-archive` | `hf download AkshatTm/finsight-weights-archive --local-dir models --include "<folder>/*"` |
 
 The archive holds `extractor/`, `extractor_v2/`, `reranker_onnx/` and `risk_classifier/` (217 files,
 each checked against the local copy before deletion). What was deleted from the laptop, where each item
 is now and how to restore it: [CLEANUP.md](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/docs/final/CLEANUP.md).
 
-!!! warning "The GPU-jobs dataset is public"
-    `AkshatTm/finsight-gpu-jobs` holds the student adapters and GGUFs and is a public dataset. The
-    docs and NOTICE describe these weights as not released; make the dataset private if that was not
-    intended.
+The training job repo (`AkshatTm/finsight-gpu-jobs`) is private.
+
+## The public showcase
+
+[vidura-ipo-xray.vercel.app](https://vidura-ipo-xray.vercel.app) is a static site on Vercel's free plan. No model runs there and
+there is no database or sign-in: the laptop analyses the documents, and the site serves the finished results as
+files from `frontend/public/data/`. Every merge to `main` deploys it.
+
+To add or refresh a document, with the app running:
+
+```bash
+uv run python scripts/preload.py --dir <folder of PDFs>   # analyse (resumes if stopped)
+uv run python scripts/export_static_site.py               # write frontend/public/data/
+uv run python scripts/export_static_chat.py               # record the ready questions (showcase IPOs)
+```
+
+The original PDFs open from Google Drive; `frontend/public/data/pdfs.json` maps each document to its Drive
+file. The showcase mode is switched on by `NEXT_PUBLIC_STATIC_SHOWCASE=1` in `frontend/vercel.json`.
 
 ## What is not here
 
-No hosting, no deployment, no secrets in use: Cloud Run, Cloud Storage, Supabase and Vercel were
-removed (B-ADR-16) or never switched on, and deployment was cut with Phase 4. The old runbooks for them
+No hosted API or models and no secrets in use: Cloud Run and Cloud Storage were removed (B-ADR-16), Supabase
+was never switched on, and hosting the models was cut with Phase 4. The old runbooks for them
 are in `docs/archive/`.

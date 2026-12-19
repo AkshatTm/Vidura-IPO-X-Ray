@@ -39,17 +39,21 @@ caveats is on [Results and experiments](evaluation.md).
 
 ## About running it
 
+**Can I try it without installing anything?**
+Yes: the [live demo](https://vidura-ipo-xray.vercel.app) has 41 documents, already read. It shows finished results only.
+Uploading and typing your own questions need the models, so they work on your own machine.
+
 **Does anything leave my machine?**
-No. The API, the models and the data stay on the laptop; no paid or hosted LLM is called. Models are
+Not when you run it yourself. The API, the models and the data stay on the laptop; no paid or hosted LLM is
+called. Models are
 downloaded once from Hugging Face. See [PRIVACY](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/PRIVACY.md).
 
 **Do I need a GPU?**
 No, but it helps: the chat reranker takes 0.82 s per question on the RTX 2050 and 42.8 s on the CPU
 ([reranker card](model_cards/reranker.md#evaluation)). The student runs in Ollama either way.
 
-**Why does the home page mention signing in with Google?**
-That line comes from the hosted design, which was never deployed. Locally there is no sign-in: every
-upload belongs to one local user.
+**Do I need an account?**
+No. There is no sign-in on the live demo or on your own machine.
 
 **How do I start over with a document?**
 Click **Delete** on the report and upload it again, or **Re-analyse** to keep the PDF and run the
@@ -67,8 +71,8 @@ changed version as a service, must keep the credit and publish their source. The
 Gemma outputs, so they are non-commercial ([NOTICE](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/NOTICE)).
 
 **What happened to Phase 4, Platform Bench and the cloud deployment?**
-They were cut: no Phase 4 model was trained, the Platform Bench data was not ready, and hosting was
-not done. The product kept the Phase 3 models ([history](history.md#phase-4-closed)).
+They were cut: no Phase 4 model was trained, the Platform Bench data was not ready, and the models were
+never hosted. The public site is a static showcase of results made on the laptop. The product kept the Phase 3 models ([history](history.md#phase-4-closed)).
 
 **Where are the planning documents?**
 On GitHub, unchanged, with a "historical record" banner; [Project history](history.md) links to each.
