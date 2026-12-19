@@ -31,6 +31,7 @@ All notable changes to FinSight. The format follows [Keep a Changelog](https://k
 
 - The Models page left the fine-tuned risk classifier out of its own results table.
 - Side drawers were cut off inside the report column; they now cover the full height of the window.
+- The IPO size chart shows the fresh issue and offer for sale of every IPO with a stated size, not only the ten showcase IPOs.
 - Risk cards no longer print the internal sort weight as a score out of 100.
 
 ## [1.1] — 2026-11-07

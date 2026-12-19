@@ -39,8 +39,8 @@ reduce motion, get still images instead of the 3D scenes; the content is the sam
 Ten recent mainboard IPOs (Ather Energy, Groww, HDB Financial Services, Hexaware Technologies,
 Lenskart, LG Electronics India, Meesho, PhysicsWallah, Tata Capital, Urban Company), each with its RHP
 and final prospectus. The chart splits each issue into the fresh issue (money for the company) and the
-offer for sale (money for selling shareholders); a grey bar means the split is not stated. Pick one to open its
-facts, pages and chat. The live demo lists 31 more documents, which open as full reports.
+offer for sale (money for selling shareholders). Bar length follows the square root of
+the size so small IPOs stay visible. Pick one to open its facts, pages and chat. The live demo lists 31 more documents, which open as full reports.
 
 ## Upload
 

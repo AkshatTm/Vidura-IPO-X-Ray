@@ -25,6 +25,7 @@ import json
 import re
 import sys
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 import httpx
@@ -67,8 +68,11 @@ def write(rel: str, obj: object) -> None:
     """Write compact UTF-8 JSON under ``public/data``."""
     path = OUT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    # A fixed "not found" message in reports stored before the project was renamed.
+    text = text.replace("FinSight couldn't find this", "Vidura couldn't find this")
     path.write_text(
-        json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n",
+        text + "\n",
         encoding="utf-8",
         newline="\n",
     )
@@ -111,6 +115,63 @@ def field_inr(xray: dict | None, field_id: str) -> str | None:  # type: ignore[t
             if v.get("kind") == "money":
                 return v.get("value_inr")
     return None
+
+
+def cover_fresh_pct(text: str) -> Decimal | None:
+    """Share of new money from the IPO's title on the cover: 100, 0, or None when it has both parts.
+
+    The title names every part of the offer, so no "offer for sale" means only new shares, and an
+    "offer for sale" without a "fresh issue" means only existing shares.
+    """
+    flat = " ".join(text.split())
+    m = re.search(r"INITIAL PUBLIC (OFFER|ISSUE)(ING)?\b.{0,40}?\bOF\b", flat)
+    if not m:
+        return None
+    title = flat[m.start() : m.start() + 1500].upper()
+    if "OFFER FOR SALE" not in title:
+        return Decimal(100)
+    return None if "FRESH ISSUE" in title else Decimal(0)
+
+
+def offer_split(
+    total: str | None, fresh: str | None, ofs: str | None, rf04_pct: str | None, cover: str
+) -> dict[str, str | None]:
+    """Issue size, fresh issue and offer for sale in rupees, filled in only from stated facts.
+
+    Printed amounts win. Otherwise the total is split by the "Who gets the IPO money" check (RF04,
+    one decimal), or by the cover title when that check had no amounts.
+    """
+    if fresh and ofs and not total:
+        total = str(Decimal(fresh) + Decimal(ofs))
+    if total and not fresh and not ofs:
+        pct = Decimal(rf04_pct) if rf04_pct is not None else cover_fresh_pct(cover)
+        if pct is not None:
+            new = (Decimal(total) * pct / 100).quantize(Decimal(1))
+            fresh, ofs = str(new), str(Decimal(total).quantize(Decimal(1)) - new)
+    return {"issue_size_inr": total, "fresh_inr": fresh, "ofs_inr": ofs}
+
+
+def rf04_fresh_pct(doc_id: str) -> str | None:
+    """The fresh-issue percentage the red-flag check RF04 worked out, if it could."""
+    path = OUT / "docs" / doc_id / "redflags.json"
+    if not path.exists():
+        return None
+    body = json.loads(path.read_text(encoding="utf-8"))
+    flags = body if isinstance(body, list) else body.get("flags") or body.get("checks") or []
+    for flag in flags:
+        if flag.get("id") == "RF04":
+            pct = (flag.get("numbers_used") or {}).get("fresh_pct")
+            return str(pct) if pct is not None else None
+    return None
+
+
+def cover_text(doc_id: str) -> str:
+    """Text of the first pages of the stored parse."""
+    parsed = STORE / doc_id / "parsed.json"
+    if not parsed.exists():
+        return ""
+    pages = json.loads(parsed.read_text(encoding="utf-8")).get("pages", [])
+    return "\n".join(page.get("text", "") for page in pages[:4])
 
 
 def display_name(final_dir: Path, pdf: Path) -> str:
@@ -213,9 +274,13 @@ def main() -> int:
                 "sector": None,
                 "listing_date": None,
                 "rhp_pages": d.get("pages") or 0,
-                "issue_size_inr": field_inr(xray, "total_issue_size"),
-                "fresh_inr": field_inr(xray, "fresh_issue_size"),
-                "ofs_inr": field_inr(xray, "ofs_amount"),
+                **offer_split(
+                    field_inr(xray, "total_issue_size"),
+                    field_inr(xray, "fresh_issue_size"),
+                    field_inr(xray, "ofs_amount"),
+                    rf04_fresh_pct(doc_id),
+                    cover_text(doc_id),
+                ),
                 "xray_status": "ready",
                 "report_doc_id": doc_id,
                 "kind": "report",
