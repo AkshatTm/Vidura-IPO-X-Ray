@@ -69,8 +69,8 @@ export function OverviewTab({ docId, report, onGo }: { docId: string; report: Re
       </div>
 
       <aside className="order-first lg:order-none lg:col-start-2 lg:row-start-1">
-        <div className="lg:sticky lg:top-[8.5rem] lg:max-h-[calc(100vh-9.5rem)] lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
-          {level.data ? <RiskLevelCard level={level.data} onReason={onGo} /> : <NotReady text={level.isError ? t("ov.noRiskLevel") : null} />}
+        <div className="lg:sticky lg:top-[8.5rem]">
+          {level.data ? <RiskLevelCard level={level.data} /> : <NotReady text={level.isError ? t("ov.noRiskLevel") : null} />}
         </div>
       </aside>
     </div>

@@ -57,10 +57,6 @@ function Sheet({ index, count, state }: { index: number; count: number; state: R
 
   return (
     <group ref={ref}>
-      <mesh position={[0.06, -0.05, -0.02]}>
-        <planeGeometry args={[SHEET_W * 1.02, SHEET_H * 1.01]} />
-        <meshBasicMaterial color="#000000" transparent opacity={0.28} depthWrite={false} />
-      </mesh>
       <mesh geometry={geometry}>
         <meshBasicMaterial map={texture} side={DoubleSide} toneMapped={false} />
       </mesh>
@@ -115,9 +111,9 @@ function ScanLine() {
 }
 
 const CARDS: { kind: CardKind; label: string; page: string; pos: [number, number, number]; speed: number }[] = [
-  { kind: "ok", label: "Matches", page: "p. 142", pos: [-2.2, 1.7, 1.6], speed: 0.8 },
+  { kind: "ok", label: "Matches", page: "p. 142", pos: [-0.9, 2.1, 1.6], speed: 0.8 },
   { kind: "query", label: "Couldn't check", page: "p. 61", pos: [2.35, -0.2, 2.0], speed: 1.05 },
-  { kind: "bad", label: "Doesn't match", page: "p. 207", pos: [-1.9, -2.0, 2.3], speed: 0.9 },
+  { kind: "bad", label: "Doesn't match", page: "p. 207", pos: [-0.7, -2.2, 2.3], speed: 0.9 },
   { kind: "ok", label: "Matches", page: "p. 18", pos: [2.0, 2.3, 1.2], speed: 1.2 },
 ];
 
