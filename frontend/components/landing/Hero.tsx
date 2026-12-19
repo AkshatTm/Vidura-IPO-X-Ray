@@ -9,6 +9,7 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import type { SceneState } from "@/components/three/HeroScene";
 import { ScrollTrigger, setupGsap } from "@/lib/motion/gsap";
 import { useMotionOk } from "@/lib/motion/useMotionOk";
+import { useScene } from "@/lib/perf/perf";
 import { SAMPLE_REPORT_DOC_ID } from "@/lib/showcase";
 import { useT } from "@/lib/useT";
 
@@ -31,6 +32,7 @@ function hasWebGL(): boolean {
 export function Hero() {
   const { t } = useT();
   const motionOk = useMotionOk();
+  const allowed = useScene("hero");
   const [webgl, setWebgl] = useState(false);
   const [narrow, setNarrow] = useState(false);
   const section = useRef<HTMLElement>(null);
@@ -77,7 +79,7 @@ export function Hero() {
       </div>
 
       <div aria-hidden className="hero-stage relative order-2 -mt-4 h-[54svh] w-full md:absolute md:inset-y-0 md:right-0 md:order-none md:mt-0 md:h-auto md:w-[72%] md:-z-10">
-        {webgl && motionOk ? (
+        {webgl && motionOk && allowed ? (
           <HeroScene state={state} count={narrow ? 5 : 9} />
         ) : (
           <Image src="/landing/hero-poster.webp" alt="" fill priority sizes="70vw" className="object-cover object-right opacity-70" />

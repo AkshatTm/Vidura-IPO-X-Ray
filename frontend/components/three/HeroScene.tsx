@@ -1,6 +1,8 @@
 "use client";
 
+import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { reportSlow } from "@/lib/perf/perf";
 import { useMemo, useRef } from "react";
 import { AdditiveBlending, BufferAttribute, Color, DoubleSide, PlaneGeometry, type Group, type Mesh, type ShaderMaterial } from "three";
 import { makeCardTexture, makePaperTexture, rng, type CardKind } from "./paperTexture";
@@ -237,6 +239,7 @@ export default function HeroScene({ state, count }: { state: React.RefObject<Sce
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       aria-hidden
     >
+      <PerformanceMonitor onFallback={reportSlow} flipflops={2} />
       <Stack count={count} state={state} narrow={narrow} />
     </Canvas>
   );

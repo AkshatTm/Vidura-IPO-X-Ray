@@ -43,7 +43,7 @@ export function About() {
     <>
       <section className="relative isolate overflow-hidden bg-band text-on-band">
         <div aria-hidden className="hero-grain absolute inset-0 -z-10" />
-        <Ambient variant="horizon" className="inset-x-0 bottom-0 -z-10 h-[70%] opacity-70" />
+        <Ambient variant="horizon" priority="hero" className="inset-x-0 bottom-0 -z-10 h-[70%] opacity-70" />
         <div className="mx-auto flex max-w-[1240px] flex-col justify-center px-5 py-20 md:min-h-[78svh] md:px-10">
           <SplitHeading as="h1" onLoad text={ABOUT.hero} className="text-[clamp(2.6rem,6vw,5.2rem)] font-semibold leading-[0.98] tracking-[-0.045em]" />
           <p className="mt-7 max-w-[46ch] text-[1.15rem] leading-relaxed text-on-band-muted">{ABOUT.sub}</p>

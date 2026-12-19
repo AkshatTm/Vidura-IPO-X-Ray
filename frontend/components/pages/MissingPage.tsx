@@ -33,7 +33,7 @@ export function MissingPage() {
     <section className="relative isolate overflow-hidden bg-band text-on-band">
       <div aria-hidden className="hero-grain absolute inset-0 -z-10" />
       <div role="img" aria-label={t("nf.scene")}>
-        <SceneBox className="h-[44svh] md:h-[54svh]" fallback={<RowStill />}>
+        <SceneBox priority="hero" className="h-[44svh] md:h-[54svh]" fallback={<RowStill />}>
           {(active) => <MissingPageScene active={active} />}
         </SceneBox>
       </div>

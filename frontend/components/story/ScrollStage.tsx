@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { ScrollTrigger, setupGsap } from "@/lib/motion/gsap";
 import { useMotionOk } from "@/lib/motion/useMotionOk";
+import { useScene } from "@/lib/perf/perf";
 import { useWebGL } from "./useWebGL";
 
 export type StageStep = { h: string; b: string };
@@ -29,7 +30,8 @@ export function ScrollStage({
 }) {
   const motionOk = useMotionOk();
   const gl = useWebGL();
-  const live = motionOk && gl;
+  const allowed = useScene("hero");
+  const live = motionOk && gl && allowed;
   const progress = useRef(0);
   const box = useRef<HTMLElement>(null);
   const [near, setNear] = useState(false);
