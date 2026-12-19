@@ -38,7 +38,7 @@ function FlagsArt() {
 
 function PlainArt() {
   return (
-    <div aria-hidden className="relative h-20">
+    <div aria-hidden className="relative h-14">
       <div className="absolute inset-0 space-y-1.5 transition-[opacity,transform] duration-500 ease-[var(--ease-out)] group-hover:-translate-y-2 group-hover:opacity-0">
         {[100, 96, 99, 92, 98, 70].map((w, i) => (
           <span key={i} className="block h-1.5 rounded-full bg-text/25" style={{ width: `${w}%` }} />
@@ -55,7 +55,7 @@ function PlainArt() {
 
 function GaugeArt({ low, med, high }: { low: string; med: string; high: string }) {
   return (
-    <div className="relative mx-auto w-full max-w-[260px]">
+    <div className="relative mx-auto w-full max-w-[190px]">
       <svg viewBox="0 0 200 112" className="w-full" role="img" aria-label={`${low}, ${med}, ${high}`}>
         <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--rule)" strokeWidth="14" strokeLinecap="round" />
         <path d="M20 100 A80 80 0 0 1 73 25" fill="none" stroke="var(--ok)" strokeWidth="14" strokeLinecap="round" opacity="0.9" />
@@ -79,7 +79,7 @@ function GaugeArt({ low, med, high }: { low: string; med: string; high: string }
 export function WhatYouGet() {
   const { t } = useT();
   const k = (n: 1 | 2 | 3 | 4, p: "h" | "b") => t(`land.get.${n}.${p}` as StringKey);
-  const tile = "group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-panel)] border border-rule p-6 md:p-8 transition-[transform,box-shadow,border-color] duration-500 ease-[var(--ease-out)] hover:-translate-y-1 hover:shadow-[var(--shadow-float)]";
+  const tile = "group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-panel)] border border-rule p-5 md:p-6 transition-[transform,box-shadow,border-color] duration-500 ease-[var(--ease-out)] hover:-translate-y-1 hover:shadow-[var(--shadow-float)]";
   const text = (n: 1 | 2 | 3 | 4, dark?: boolean) => (
     <div>
       <h3 className="text-2xl font-semibold tracking-[-0.025em]">{k(n, "h")}</h3>
@@ -89,22 +89,22 @@ export function WhatYouGet() {
   return (
     <Section id="get" heading={t("land.get.h")}>
       <Reveal stagger className="grid gap-4 md:grid-cols-6">
-        <div className={`${tile} min-h-[250px] bg-surface md:col-span-4`}>
+        <div className={`${tile} bg-surface md:col-span-4`}>
           <FactsArt />
-          <div className="mt-8">{text(1)}</div>
+          <div className="mt-6">{text(1)}</div>
         </div>
-        <div className={`${tile} min-h-[250px] bg-band-2 text-on-band md:col-span-2`}>
+        <div className={`${tile} bg-band-2 text-on-band md:col-span-2`}>
           <FlagsArt />
-          <div className="mt-8">{text(2, true)}</div>
+          <div className="mt-6">{text(2, true)}</div>
         </div>
-        <div className={`${tile} min-h-[250px] bg-stamp-soft md:col-span-3`}>
+        <div className={`${tile} bg-stamp-soft md:col-span-3`}>
           <PlainArt />
-          <div className="mt-8">{text(3)}</div>
+          <div className="mt-6">{text(3)}</div>
         </div>
-        <div className={`${tile} min-h-[250px] bg-surface md:col-span-3`}>
+        <div className={`${tile} bg-surface md:col-span-3`}>
           <GaugeArt low="Low" med="Medium" high="High" />
-          <div className="mt-6">{text(4)}</div>
-          <p className="mt-3 text-sm text-muted">{t("land.no.3")}</p>
+          <div className="mt-4">{text(4)}</div>
+          <p className="mt-2 text-xs text-muted">{t("land.no.3")}</p>
         </div>
       </Reveal>
     </Section>

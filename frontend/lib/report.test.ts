@@ -52,7 +52,7 @@ describe("report helpers", () => {
   it("maps anchors to tabs", () => {
     expect(tabForHash("#redflag-RF03")).toBe("redflags");
     expect(tabForHash("#risk-r12")).toBe("risks");
-    expect(tabForHash("#compare")).toBe("compare");
+    expect(tabForHash("#compare")).toBeNull();
     expect(tabForHash("#nothing")).toBeNull();
   });
 });

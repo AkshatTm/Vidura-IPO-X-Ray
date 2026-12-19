@@ -98,8 +98,8 @@ export function topReasons(level: Pick<RiskLevel, "reasons">): RiskLevel["reason
 export const anchorFor = (source: "redflag" | "risk" | "override", id: string) =>
   source === "override" ? `severe-${id}` : `${source}-${id}`;
 
-export type Tab = "overview" | "financials" | "redflags" | "risks" | "compare";
-export const TABS: readonly Tab[] = ["overview", "financials", "redflags", "risks", "compare"];
+export type Tab = "overview" | "financials" | "redflags" | "risks";
+export const TABS: readonly Tab[] = ["overview", "financials", "redflags", "risks"];
 
 /** Which tab an anchor lives on. */
 export function tabForHash(hash: string): Tab | null {
@@ -107,4 +107,10 @@ export function tabForHash(hash: string): Tab | null {
   if (h.startsWith("redflag-") || h.startsWith("severe-")) return "redflags";
   if (h.startsWith("risk-")) return "risks";
   return (TABS as readonly string[]).includes(h) ? (h as Tab) : null;
+}
+
+/** Risks that already have a plain-English version come first (order inside each group is kept). */
+export function simpleFirst<T extends { simple_status: string; simple?: string | null }>(risks: readonly T[]): T[] {
+  const has = (r: T) => r.simple_status === "ready" && !!r.simple;
+  return [...risks.filter(has), ...risks.filter((r) => !has(r))];
 }

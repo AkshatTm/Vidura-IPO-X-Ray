@@ -17,26 +17,29 @@ export function LibraryChart({ ipos }: { ipos: Ipo[] }) {
       ofs: Number(i.ofs_inr ?? 0) / CR,
       total: Number(i.issue_size_inr) / CR,
     }))
+    .map((r) => ({ ...r, rest: Math.max(0, r.total - r.fresh - r.ofs) }))
     .sort((a, b) => b.total - a.total);
   if (rows.length < 2) return null;
   return (
     <section aria-labelledby="lib-chart" className="mb-8 rounded-[16px] border border-rule bg-surface p-5 shadow-[var(--shadow-card)]">
       <h2 id="lib-chart" className="text-lg font-semibold">{t("lib.chart.h")}</h2>
       <p className="text-sm text-muted">{t("lib.chart.sub")}</p>
-      <div className="mt-3" style={{ height: rows.length * 30 + 40 }} role="img" aria-label={t("lib.chart.h")}>
+      <div className="mt-3" style={{ height: rows.length * 28 + 40 }} role="img" aria-label={t("lib.chart.h")}>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 16, bottom: 0, left: 0 }} barSize={16}>
-            <XAxis type="number" tick={{ fontSize: 14, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => v.toLocaleString("en-IN")} />
-            <YAxis type="category" dataKey="name" width={150} tick={{ fontSize: 14, fill: "var(--text)" }} axisLine={false} tickLine={false} />
+          <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }} barSize={14}>
+            <XAxis type="number" scale="sqrt" domain={[0, "dataMax"]} tick={{ fontSize: 14, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => v.toLocaleString("en-IN")} />
+            <YAxis type="category" dataKey="name" width={190} tickFormatter={(v: string) => (v.length > 26 ? `${v.slice(0, 25)}…` : v)} tick={{ fontSize: 13, fill: "var(--text)" }} axisLine={false} tickLine={false} />
             <Tooltip cursor={{ fill: "var(--surface-2)" }} contentStyle={{ background: "var(--surface)", border: "1px solid var(--rule)", borderRadius: 10, fontSize: 14 }} formatter={(v) => `₹${Number(v).toLocaleString("en-IN", { maximumFractionDigits: 0 })} crore`} />
             <Bar dataKey="fresh" stackId="a" name={t("lib.fresh.name")} fill="var(--chart-1)" />
-            <Bar dataKey="ofs" stackId="a" name={t("lib.ofs.name")} fill="var(--chart-3)" radius={[0, 6, 6, 0]} />
+            <Bar dataKey="ofs" stackId="a" name={t("lib.ofs.name")} fill="var(--chart-3)" />
+            <Bar dataKey="rest" stackId="a" name="Split not stated" fill="var(--text-muted)" fillOpacity={0.35} radius={[0, 6, 6, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
       <ul className="mt-2 flex gap-5 text-sm text-muted">
         <li className="flex items-center gap-2"><span aria-hidden className="h-3 w-3 rounded-[3px]" style={{ background: "var(--chart-1)" }} />{t("lib.fresh.name")}</li>
         <li className="flex items-center gap-2"><span aria-hidden className="h-3 w-3 rounded-[3px]" style={{ background: "var(--chart-3)" }} />{t("lib.ofs.name")}</li>
+        {rows.some((r) => r.rest > 0.5) && <li className="flex items-center gap-2"><span aria-hidden className="h-3 w-3 rounded-[3px] bg-text-muted/35" />Split not stated</li>}
       </ul>
     </section>
   );

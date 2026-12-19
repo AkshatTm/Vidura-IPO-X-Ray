@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { MarkIcon, type MarkState } from "@/components/facts/VerdictMark";
 import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
+import { Ambient } from "@/components/three/Ambient";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { useIpos, useLab } from "@/lib/api/hooks";
 import type { StringKey } from "@/lib/copy";
@@ -49,8 +50,8 @@ export function Pipeline() {
           ease: "none",
           scrollTrigger: {
             trigger: "[data-track]",
-            start: "top 75%",
-            end: "bottom 45%",
+            start: "top 88%",
+            end: "top 42%",
             scrub: 0.6,
             onUpdate: (self) => {
               nodes.forEach((n, i) => {
@@ -68,8 +69,9 @@ export function Pipeline() {
   );
 
   return (
-    <section ref={root} id="steps" aria-labelledby="steps-h" className="border-t border-rule py-20 md:py-32">
-      <div className="mx-auto max-w-[1240px] px-5 md:px-10">
+    <section ref={root} id="steps" aria-labelledby="steps-h" className="relative overflow-hidden border-t border-rule py-16 md:py-24">
+      <Ambient variant="stream" className="right-0 top-0 hidden h-[340px] w-[62%] opacity-70 md:block" />
+      <div className="relative mx-auto max-w-[1240px] px-5 md:px-10">
         <SplitHeading as="h2" text={t("land.pipe.h")} className="text-[clamp(1.9rem,3.6vw,3.1rem)] font-semibold leading-[1.04] tracking-[-0.035em]" />
         <span id="steps-h" className="sr-only">
           {t("land.pipe.h")}
