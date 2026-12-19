@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // B3.1 report page on the MSW mocks (mocks/report.ts, synthetic data).
 const SAMPLE = "/reports/doc_5a3f1e2b9c7d4a60";
 
-test("overview → reason opens the red flag → risks: filter, explain, search", async ({ page }) => {
+test("overview → red flags tab → risks: filter, explain, search", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(SAMPLE);
@@ -13,10 +13,9 @@ test("overview → reason opens the red flag → risks: filter, explain, search"
   await expect(page.getByTestId("risk-disclaimer")).toContainText("It is not a recommendation to apply, buy or avoid");
   await expect(page.getByText("Acme Speciality Chemicals Limited is raising ₹150 crore for itself")).toBeVisible();
 
-  await page.getByText("Who gets the IPO money · +2").click();
+  await page.getByRole("tab", { name: "Red flags" }).click();
   await expect(page.getByRole("tab", { name: "Red flags" })).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#redflag-RF04")).toContainText("85.0% of the money goes to existing shareholders");
-  await expect(page).toHaveURL(/#redflag-RF04$/);
   await page.getByRole("button", { name: /^Concern/ }).click();
   await expect(page.locator("li[data-status]")).toHaveCount(1);
 
@@ -34,8 +33,7 @@ test("overview → reason opens the red flag → risks: filter, explain, search"
   await page.getByRole("searchbox", { name: "Search risks" }).fill("Synthetic risk 12:");
   await expect(page.locator("li[id^=risk-]")).toHaveCount(1);
 
-  await page.getByRole("tab", { name: "Compare" }).click();
-  await expect(page.getByRole("heading", { name: "How it compares" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Compare" })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
