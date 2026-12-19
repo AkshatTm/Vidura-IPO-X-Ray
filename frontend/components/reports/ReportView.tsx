@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorBlock } from "@/components/ui/ErrorBlock";
+import { OriginalPdf } from "@/components/ui/OriginalPdf";
 import { apiGet, STATIC, type Schemas } from "@/lib/api/client";
 import { formatDate } from "@/lib/format";
 import { tabForHash, TABS, type ReportOverview, type Tab } from "@/lib/report";
@@ -66,6 +67,7 @@ export function ReportView({ doc, workspaceReady = false }: { doc: Schemas["DocR
           <button type="button" onClick={() => void share()} className="text-accent-ink underline underline-offset-4">
             {copied ? t("rep.copied") : t("rep.share")}
           </button>
+          <OriginalPdf id={doc.doc_id} />
           {workspaceReady && !STATIC && (
             <Link href={`/ipos/${doc.doc_id}`} className="text-accent-ink underline underline-offset-4">
               {t("rep.workspace")}
