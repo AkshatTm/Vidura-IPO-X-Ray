@@ -9,7 +9,7 @@ import { useSyncExternalStore } from "react";
  *  - hero     the one best scene of a page. Allowed on high and medium. On low it is replaced by a still,
  *             but it is tried again later (see `retest`), and shown as soon as the device proves it can.
  *  - feature  extra scenes inside a page. Allowed on high and medium.
- *  - ambient  decoration behind a section. High only.
+ *  - ambient  decoration behind a section. Allowed on high and medium too; only a weak device (low) loses it.
  */
 export type Tier = "pending" | "high" | "medium" | "low";
 export type Priority = "hero" | "feature" | "ambient";
@@ -18,7 +18,7 @@ type State = { tier: Tier; heroOk: boolean; fps: number };
 
 let state: State = { tier: "pending", heroOk: false, fps: 0 };
 const listeners = new Set<() => void>();
-const KEY = "vd_perf";
+const KEY = "vd_perf2";
 
 function set(next: State) {
   state = next;
@@ -45,7 +45,7 @@ export function benchmark(ms: number): Promise<number> {
       float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
         return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
       void main(){ vec2 p = gl_FragCoord.xy/90.; float v=0.; float a=.5;
-        for(int i=0;i<7;i++){ v+=a*n(p+t*.3); p*=2.03; a*=.5; }
+        for(int i=0;i<5;i++){ v+=a*n(p+t*.3); p*=2.03; a*=.5; }
         gl_FragColor = vec4(vec3(v),1.); }`;
     const sh = (type: number, src: string) => {
       const s = g.createShader(type);
@@ -99,11 +99,10 @@ type NavExtra = Navigator & { deviceMemory?: number; connection?: { saveData?: b
 
 function classify(fps: number): Tier {
   const nav = navigator as NavExtra;
-  const cores = navigator.hardwareConcurrency || 4;
   const mem = nav.deviceMemory ?? 8;
-  const phone = window.matchMedia("(pointer: coarse)").matches && window.innerWidth < 820;
-  if (nav.connection?.saveData || mem <= 2 || fps < 28) return "low";
-  if (fps >= 50 && cores >= 4 && !phone) return "high";
+  // Lenient on purpose: only a clearly weak device (or a data saver) loses 3D. Everything else gets it.
+  if (nav.connection?.saveData || mem <= 1 || fps < 20) return "low";
+  if (fps >= 30) return "high";
   return "medium";
 }
 
@@ -151,15 +150,14 @@ function scheduleRetest() {
     if (document.visibilityState !== "visible") return scheduleRetest();
     retests += 1;
     const fps = await benchmark(900);
-    if (fps >= 52) set({ ...state, heroOk: true, fps });
+    if (fps >= 40) set({ ...state, heroOk: true, fps });
     else scheduleRetest();
   }, wait);
 }
 
-/** A running scene reports that it cannot keep up: everything but the hero goes off, and the hero too if already weak. */
+/** A running scene reports that it cannot keep up: one step down (high to medium). Nothing turns off below medium. */
 export function reportSlow(): void {
   if (state.tier === "high") set({ ...state, tier: "medium" });
-  else if (state.tier === "medium") set({ ...state, tier: "low" });
 }
 
 const subscribe = (cb: () => void) => {
@@ -176,6 +174,5 @@ export function useScene(priority: Priority): boolean {
   const s = usePerf();
   if (s.tier === "pending") return false;
   if (priority === "hero") return s.heroOk || s.tier !== "low";
-  if (priority === "feature") return s.tier === "high" || s.tier === "medium";
-  return s.tier === "high";
+  return s.tier !== "low"; // feature and ambient: everything but the weakest devices
 }
