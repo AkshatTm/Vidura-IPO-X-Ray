@@ -37,7 +37,6 @@ node_modules/
 .next/
 .next-build/
 # local tool state
-.claude/settings.local.json
 *.db
 # OS / editor
 .DS_Store
@@ -49,9 +48,9 @@ data/gold/*.xlsx
 data/gold/~$*
 # plain page-text packs for gold v3 pre-filling (labelling only, never committed)
 data/gold/v3_pack/
-# agent skills: licences not all verified as MIT/Apache; skills-lock.json is committed instead
-.claude/skills/
-.claude/worktrees/
+# local agent folders (Claude Code and other agents): never part of the repo
+.claude/
+.agents/
 
 # tool scratch
 .playwright-mcp/
