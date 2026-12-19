@@ -62,7 +62,8 @@ It is re-analysed automatically because its `pipeline_version` differs from 4.2
 ## About the project
 
 **Is it open source? Can I use it commercially?**
-The code is MIT. The trained models learned from the Ghosh et al. corpus (CC BY-NC-SA 4.0) and from
+The code is under the GNU AGPL 3.0. It is free to use and change, but anyone who shares a copy, or runs a
+changed version as a service, must keep the credit and publish their source. The trained models learned from the Ghosh et al. corpus (CC BY-NC-SA 4.0) and from
 Gemma outputs, so they are non-commercial ([NOTICE](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/NOTICE)).
 
 **What happened to Phase 4, Platform Bench and the cloud deployment?**

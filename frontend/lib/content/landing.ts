@@ -42,7 +42,7 @@ export const LANDING = {
   "land.bot.row2v": "\"₹800 crore\"",
   "land.bot.verdictHead": "Doesn't match.",
   "land.bot.verdict": "₹800 lakh is ₹8 crore. The document says ₹800 crore. That's 100 times more.",
-  "land.bot.caption": "Illustrative example. Vidura's own comparison with general chatbots is in the Model Lab.",
+  "land.bot.caption": "Illustrative example, not a recorded answer from a real chatbot.",
 
   // 5.5 how it works
   "land.steps.h": "How Vidura works",

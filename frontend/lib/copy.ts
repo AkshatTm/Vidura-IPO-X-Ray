@@ -21,7 +21,8 @@ export const STRINGS = d({
   "nav.home": "Vidura",
   "nav.ipos": "IPOs",
   "nav.how": "How it works",
-  "nav.lab": "Model Lab",
+  "nav.build": "How I built it",
+  "nav.lab": "Models",
   "nav.about": "About",
   "nav.try": "Try it",
   "nav.menu": "Menu",
@@ -39,7 +40,7 @@ export const STRINGS = d({
   // 3.3 footer
   "footer.notAdviceBold": "Not investment advice.",
   "footer.notAdviceRest": "Vidura explains what public IPO documents say. It does not tell you whether to apply.",
-  "footer.built": "Built by Akshat Tomar for CSE472 (Deep Learning for NLP), Lovely Professional University",
+  "footer.built": "Built by Akshat Tomar for the course Deep Learning for Natural Language Processing, Lovely Professional University",
   "footer.data": "Data: public SEBI filings",
   "footer.source": "Source code on GitHub",
 
@@ -132,9 +133,6 @@ export const STRINGS = d({
   "tour.skip": "Skip tour",
 
   // 11 error pages
-  "404.title": "This page doesn't exist.",
-  "404.body": "The link may be old. Try the IPO list.",
-  "404.button": "Browse IPOs",
   "500.title": "Something broke on our side.",
   "500.body": "Reloading usually fixes it. If not, the demo pages still work.",
   "500.button": "Reload",

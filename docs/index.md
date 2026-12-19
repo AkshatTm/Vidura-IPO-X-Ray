@@ -24,6 +24,7 @@ not predict prices. All models are open-weight and run locally; no paid LLM API 
 | Install and run it | [Install](getting-started/install.md), then [Run Vidura](getting-started/run.md) |
 | Understand a report | [Pages and tabs](user-guide/index.md), [Reading the results](user-guide/reading-results.md) |
 | See how it works inside | [System overview](architecture/index.md), [Pipeline stages](architecture/pipeline.md) |
+| Read how the models were trained | [How it was built](how-it-was-built.md) |
 | Check the numbers | [Results and experiments](evaluation.md), [Model cards](model_cards/index.md) |
 | Call the API | [API guide with curl](reference/api-guide.md) |
 | Change a setting | [Settings](reference/config.md), [Configuration files](reference/configs.md) |
