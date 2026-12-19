@@ -47,4 +47,4 @@ Docs change in the same pull request as the behaviour they describe.
 - Credentials of any kind ([SECURITY](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/SECURITY.md)).
 - Closed-weight or paid model APIs at runtime: Vidura uses open-weight models only.
 
-By contributing you agree that your code is released under the MIT licence ([LICENSE](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/LICENSE)) and that you follow the [Code of Conduct](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/CODE_OF_CONDUCT.md).
+By contributing you agree that your code is released under the GNU AGPL 3.0 licence ([LICENSE](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/LICENSE)) and that you follow the [Code of Conduct](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/CODE_OF_CONDUCT.md).

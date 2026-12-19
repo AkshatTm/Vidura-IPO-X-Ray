@@ -5,7 +5,7 @@ Formerly FinSight.
 [![backend](https://github.com/AkshatTm/Vidura-IPO-X-Ray/actions/workflows/backend.yml/badge.svg)](https://github.com/AkshatTm/Vidura-IPO-X-Ray/actions/workflows/backend.yml)
 [![frontend](https://github.com/AkshatTm/Vidura-IPO-X-Ray/actions/workflows/frontend.yml/badge.svg)](https://github.com/AkshatTm/Vidura-IPO-X-Ray/actions/workflows/frontend.yml)
 [![docs](https://github.com/AkshatTm/Vidura-IPO-X-Ray/actions/workflows/docs.yml/badge.svg)](https://github.com/AkshatTm/Vidura-IPO-X-Ray/actions/workflows/docs.yml)
-[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue.svg)](LICENSE)
 ![version 1.1](https://img.shields.io/badge/version-1.1-orange.svg)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 ![Node 24](https://img.shields.io/badge/node-24-green.svg)
@@ -140,7 +140,7 @@ Gemma 4 31B ran once, offline and in full bf16, on an NVIDIA RTX PRO 6000 Blackw
 
 <!-- generated:compute end -->
 
-The extractor and the base classifier trained on Kaggle's free GPUs, which use no compute units. The full story, with diagrams: [How it was built](docs/how-it-was-built.md).
+Around these, BM25 and `bge-reranker-v2-m3` find the passages for the chat, `bge-m3` marks unusual risks and a keyword guard refuses requests for advice. The extractor and the base classifier trained on Kaggle's free GPUs, which use no compute units. The full story, with diagrams: [How it was built](docs/how-it-was-built.md).
 
 | Model | Job in v1.1 | Base | Card |
 | --- | --- | --- | --- |
@@ -228,14 +228,14 @@ Issues and pull requests are welcome; read [CONTRIBUTING](CONTRIBUTING.md) first
 
 ## Licence
 
-Code: MIT ([LICENSE](LICENSE)). The weak-label corpus of Ghosh et al. (`sohomghosh/Indian_IPO_datasets`) is CC BY-NC-SA 4.0, so models trained with it are non-commercial and are not released as public models. RHPs and prospectuses are public SEBI and exchange filings and are not redistributed here. Third-party models keep their own licences ([NOTICE](NOTICE)).
+Code: GNU AGPL 3.0 ([LICENSE](LICENSE)). Free to use and change. If you share a copy, or run a changed version as a service, you must keep the copyright notice and publish your source under the same licence. Copies taken before 19 December 2026 were released under MIT. The weak-label corpus of Ghosh et al. (`sohomghosh/Indian_IPO_datasets`) is CC BY-NC-SA 4.0, so models trained with it are non-commercial and are not released as public models. RHPs and prospectuses are public SEBI and exchange filings and are not redistributed here. Third-party models keep their own licences ([NOTICE](NOTICE)).
 
 ## Acknowledgements
 
 - Sohom Ghosh and co-authors for the Indian IPO datasets.
 - The Qwen, DeBERTa, BGE and MuRIL teams for open-weight models, and Google for the Gemma teacher model.
 - Kaggle and Google Colab for the GPU time used for training ([compute log](eval_results/c/compute_log.jsonl)).
-- Built for CSE472 (Deep Learning for NLP), with AI coding assistants; AI-assisted labels are marked with their `label_source`.
+- Built for the course Deep Learning for Natural Language Processing, with AI coding assistants; AI-assisted labels are marked with their `label_source`.
 
 ## Citation
 
