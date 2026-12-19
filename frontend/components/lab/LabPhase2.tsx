@@ -45,6 +45,8 @@ export function LabChecks({ summary, redflags }: { summary: unknown; redflags: u
   );
 }
 
+const CLF_NAMES: Record<string, string> = { tfidf: "Word counts (TF-IDF)", base: "Fine-tuned DeBERTa-v3-base" };
+
 /** B05 §7.3 (E16): TF-IDF → base → large → teacher, macro-F1 with n. */
 export function LabClassifier({ data }: { data: unknown }) {
   const { t } = useT();
@@ -57,7 +59,7 @@ export function LabClassifier({ data }: { data: unknown }) {
         rows={rows.map((r) => ({
           key: r.key,
           cells: [
-            r.label,
+            CLF_NAMES[r.key] ?? r.label,
             r.std !== null && r.seeds ? `${f2(r.f1)} ${t("labb.clf.seeds", { std: f2(r.std), k: r.seeds })}` : f2(r.f1),
             String(r.n),
           ],
