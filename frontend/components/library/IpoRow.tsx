@@ -71,7 +71,6 @@ export function IpoRow({ ipo }: { ipo: Ipo }) {
         <div className="flex min-w-0 items-center gap-3">
           <div className="min-w-0">
             <h2 className="truncate text-xl font-semibold tracking-tight">{ipo.company}</h2>
-            {ipo.sector && <p className="text-sm text-muted">{ipo.sector}</p>}
             {isDraft(ipo) && (
               <p className="mt-0.5 text-sm text-muted">
                 <span className="mr-2 rounded-[4px] border border-rule px-1.5 py-px text-xs font-medium text-text">{t("lib.draftBadge")}</span>
