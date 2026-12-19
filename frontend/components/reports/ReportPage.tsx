@@ -2,6 +2,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
+import { PageLoading } from "@/components/ui/PageLoading";
 import { ErrorBlock } from "@/components/ui/ErrorBlock";
 import { apiGet, STATIC, type Schemas } from "@/lib/api/client";
 import { CacheBar } from "./CacheBar";
@@ -41,7 +42,7 @@ export function ReportPage({ docId }: { docId: string }) {
     }
   }, [processing, docId, qc]);
 
-  if (q.isPending) return <div aria-busy className="mx-auto mt-12 h-40 max-w-2xl animate-pulse rounded-[10px] bg-surface-2 motion-reduce:animate-none" />;
+  if (q.isPending) return <PageLoading label="load.report" />;
   if (q.isError) return <div className="mx-auto mt-12 max-w-2xl"><ErrorBlock error={q.error} onRetry={() => void q.refetch()} /></div>;
 
   const doc = q.data.doc;

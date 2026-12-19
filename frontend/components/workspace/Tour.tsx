@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { useT } from "@/lib/useT";
 import { getItemMigrating } from "@/lib/legacyStorage";
 
@@ -52,6 +52,9 @@ export function Tour({ ready }: { ready: boolean }) {
     return () => window.removeEventListener("resize", measure);
   }, [active, step]);
 
+  // Focus the button without scrolling: a plain autoFocus scrolls the whole window to it.
+  const focusNext = useCallback((el: HTMLButtonElement | null) => el?.focus({ preventScroll: true }), []);
+
   if (!active) return null;
   const finish = () => {
     markSeen();
@@ -88,7 +91,7 @@ export function Tour({ ready }: { ready: boolean }) {
           </button>
           <button
             type="button"
-            autoFocus
+            ref={focusNext}
             onClick={() => (last ? finish() : setStep(step + 1))}
             className="h-11 rounded-[6px] bg-stamp px-4 text-sm font-medium text-on-accent"
           >

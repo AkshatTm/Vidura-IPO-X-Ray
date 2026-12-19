@@ -52,6 +52,11 @@ export const REPORT = {
   "cmp.noData": en("Not enough data to compare."),
   "cmp.issuer": en("This IPO"), // builder draft
   "cmp.provisional": en("Some past-IPO figures are not available for this comparison, so a few metrics are left out."),
+  // Opening a report or workspace: the loading state (row pending, route loading, data loading)
+  "load.report": en("Opening the report…"),
+  "load.workspace": en("Opening the workspace…"),
+  "load.row": en("Opening"),
+
   // §5.1 header and §5.2 tabs
   "rep.analysed": en("Analysed {date}"),
   "rep.share": en("Share"),

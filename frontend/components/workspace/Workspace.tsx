@@ -9,6 +9,7 @@ import { InspectorDrawer } from "@/components/inspector/InspectorDrawer";
 import { ShortcutsDialog } from "@/components/ui/ShortcutsDialog";
 import { OriginalPdf } from "@/components/ui/OriginalPdf";
 import { GlossaryDrawer } from "@/components/ui/GlossaryDrawer";
+import { PageLoading } from "@/components/ui/PageLoading";
 import { ErrorBlock } from "@/components/ui/ErrorBlock";
 import { useChat } from "@/lib/chatStore";
 import { useIpo, useIpos, useXray } from "@/lib/api/hooks";
@@ -131,13 +132,12 @@ export function Workspace({ id }: { id: string }) {
     );
   }
 
+  // Same markup as the route's loading.tsx, so the circle stays put from the click until the page is there.
+  if (!detail) return <PageLoading label="load.workspace" />;
+
   const facts = <FactsPane ipoId={id} />;
   const ask = <AskPane ipoId={id} company={company} />;
-  const doc = detail ? (
-    <DocumentPane ipoId={id} detail={detail} />
-  ) : (
-    <div className="skeleton h-full w-full" aria-busy="true" />
-  );
+  const doc = <DocumentPane ipoId={id} detail={detail} />;
   const paneBox = "h-full overflow-y-auto rounded-[10px] border border-rule bg-surface";
   const askBox = "h-full overflow-hidden rounded-[10px] border border-rule bg-surface";
 
@@ -148,7 +148,7 @@ export function Workspace({ id }: { id: string }) {
       <GlossaryDrawer />
       <InspectorDrawer ipoId={id} />
       <ShortcutsDialog />
-      <Tour ready={!!detail} />
+      <Tour ready />
       <div
         className={layout === "narrow" ? "min-h-0 flex-1" : "h-[calc(100dvh-13.5rem)] min-h-[34rem]"}
         data-layout={layout}

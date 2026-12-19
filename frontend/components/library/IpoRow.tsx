@@ -1,7 +1,7 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { useState } from "react";
 import { apiGet, type Schemas } from "@/lib/api/client";
 import { formatDate, formatMoney, formatMonthYear, formatRupee } from "@/lib/format";
@@ -9,6 +9,7 @@ import { isDraft, type Ipo } from "@/lib/library";
 import { useXray } from "@/lib/api/hooks";
 import { fieldById, resolveField } from "@/lib/xray";
 import { useT } from "@/lib/useT";
+import { Spinner } from "@/components/ui/Spinner";
 import { FreshOfsBar } from "./FreshOfsBar";
 
 function Preview({ id }: { id: string }) {
@@ -41,19 +42,37 @@ function Preview({ id }: { id: string }) {
   );
 }
 
+/** Inside a `<Link>`: shows a circle as soon as the click starts the navigation (useLinkStatus). */
+function Pending() {
+  const { t } = useT();
+  const { pending } = useLinkStatus();
+  if (!pending) return null;
+  return (
+    <span role="status" className="absolute right-2 top-1 inline-flex items-center gap-2 text-sm text-muted">
+      <Spinner size={14} />
+      <span>{t("load.row")}</span>
+    </span>
+  );
+}
+
 export function IpoRow({ ipo }: { ipo: Ipo }) {
   const { t } = useT();
   const qc = useQueryClient();
   const [peek, setPeek] = useState(false);
 
   const isReport = ipo.kind === "report";
+  // Fetch what the destination asks for first, so the page has its data when it mounts.
   const warm = () => {
-    if (isReport) return;
+    if (isReport) {
+      void qc.prefetchQuery({ queryKey: ["doc", ipo.id], queryFn: () => apiGet<Schemas["DocDetail"]>(`/api/docs/${ipo.id}`) });
+      return;
+    }
     setPeek(true);
     void qc.prefetchQuery({
       queryKey: ["xray", ipo.id],
       queryFn: () => apiGet<Schemas["XRayResponse"]>(`/api/ipos/${ipo.id}/xray`),
     });
+    void qc.prefetchQuery({ queryKey: ["ipo", ipo.id], queryFn: () => apiGet<Schemas["IpoDetail"]>(`/api/ipos/${ipo.id}`) });
   };
 
   return (
@@ -62,6 +81,7 @@ export function IpoRow({ ipo }: { ipo: Ipo }) {
       onMouseEnter={warm}
       onMouseLeave={() => setPeek(false)}
       onFocusCapture={warm}
+      onPointerDown={warm}
       onBlurCapture={() => setPeek(false)}
     >
       <Link
@@ -96,6 +116,7 @@ export function IpoRow({ ipo }: { ipo: Ipo }) {
         </div>
         <FreshOfsBar ipo={ipo} />
         <p className="text-sm text-muted md:text-right">{t("lib.pages", { n: ipo.rhp_pages })}</p>
+        <Pending />
       </Link>
       {!isReport && ipo.report_doc_id && (
         <Link href={`/reports/${ipo.report_doc_id}`} className="absolute bottom-2 right-2 rounded-[4px] border border-rule px-2 py-0.5 text-xs hover:bg-surface-2">
