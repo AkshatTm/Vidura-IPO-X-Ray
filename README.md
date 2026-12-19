@@ -1,6 +1,6 @@
 # Vidura — IPO X-Ray for Indian retail investors
 
-Formerly Vidura.
+Formerly FinSight.
 
 [![backend](https://github.com/AkshatTm/Vidura-IPO-X-Ray/actions/workflows/backend.yml/badge.svg)](https://github.com/AkshatTm/Vidura-IPO-X-Ray/actions/workflows/backend.yml)
 [![frontend](https://github.com/AkshatTm/Vidura-IPO-X-Ray/actions/workflows/frontend.yml/badge.svg)](https://github.com/AkshatTm/Vidura-IPO-X-Ray/actions/workflows/frontend.yml)
@@ -117,6 +117,30 @@ The upload pipeline runs 14 stages in a background job and streams progress to t
 | Quality | pytest + Hypothesis, ruff, mypy, Vitest, Playwright, MkDocs Material (strict), markdownlint, a link checker, GitHub Actions |
 
 ## Models
+
+I fine-tuned three transformers for Vidura:
+
+- **Extractor** (DeBERTa-v3-base) finds a fact inside a page of legal text. It runs offline, on the showcase IPOs only, and learned from labels made by rules.
+- **Risk classifier** (DeBERTa-v3-base) sorts each risk into one of ten categories. Its labels came from Gemma 4 31B.
+- **Student** (Qwen3-4B, LoRA) rewrites risks in plain English and writes the chat answers. It learned from Gemma's rewrites.
+
+Gemma 4 31B ran once, offline and in full bf16, on an NVIDIA RTX PRO 6000 Blackwell (96 GB) in Colab. The Colab bill, rejected models included:
+
+<!-- generated:compute start -->
+
+| Job | Compute units | Outcome |
+| --- | --- | --- |
+| GPU speed checks | 2.27 | setup |
+| Teacher bake-off, 3 models | 4.03 | picked the teacher |
+| Gemma labels 12,000 risks | 10.79 | in the product |
+| Qwen3-4B student | 11.50 | in the product |
+| Qwen3-8B student | 16.40 | measured, not shipped |
+| DeBERTa-v3-large, 3 seeds | 7.70 | measured, not shipped |
+| **Total** | **52.69** | balance 199.97 to 147.28 |
+
+<!-- generated:compute end -->
+
+The extractor and the base classifier trained on Kaggle's free GPUs, which use no compute units. The full story, with diagrams: [How it was built](docs/how-it-was-built.md).
 
 | Model | Job in v1.1 | Base | Card |
 | --- | --- | --- | --- |

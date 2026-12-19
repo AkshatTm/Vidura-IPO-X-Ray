@@ -46,7 +46,7 @@ jobs:
         run: uv run python scripts/readme_results.py --check
       - name: Markdown lint on the site sources
         run: >-
-          npx -y markdownlint-cli2@0.23.3 README.md docs/index.md docs/glossary.md docs/evaluation.md docs/faq.md
+          npx -y markdownlint-cli2@0.23.3 README.md docs/index.md docs/glossary.md docs/how-it-was-built.md docs/evaluation.md docs/faq.md
           docs/history.md "docs/getting-started/*.md" "docs/user-guide/*.md" "docs/architecture/*.md"
           "docs/data/*.md" "docs/evaluation/*.md" "docs/development/*.md" "docs/operations/*.md"
           "docs/reference/*.md" "docs/adr/*.md" "docs/model_cards/*.md" "docs/datasheets/*.md"

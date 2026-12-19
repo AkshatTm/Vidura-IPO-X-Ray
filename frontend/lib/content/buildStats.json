@@ -1,0 +1,127 @@
+{
+  "compute": {
+    "start": 199.97,
+    "end": 147.28,
+    "used": 52.69,
+    "jobs": [
+      {
+        "key": "setup",
+        "label": "GPU speed checks",
+        "units": 2.27,
+        "outcome": "setup"
+      },
+      {
+        "key": "bakeoff",
+        "label": "Teacher bake-off, 3 models",
+        "units": 4.03,
+        "outcome": "decision"
+      },
+      {
+        "key": "teacher",
+        "label": "Gemma labels 12,000 risks",
+        "units": 10.79,
+        "outcome": "shipped"
+      },
+      {
+        "key": "student",
+        "label": "Qwen3-4B student",
+        "units": 11.5,
+        "outcome": "shipped"
+      },
+      {
+        "key": "student_8b",
+        "label": "Qwen3-8B student",
+        "units": 16.4,
+        "outcome": "rejected"
+      },
+      {
+        "key": "large",
+        "label": "DeBERTa-v3-large, 3 seeds",
+        "units": 7.7,
+        "outcome": "rejected"
+      }
+    ]
+  },
+  "teacher": {
+    "total": 12000,
+    "kept": 10892,
+    "dropped": {
+      "invalid_json": 36,
+      "bad_category": 0,
+      "bad_schema": 0,
+      "number_mismatch": 204,
+      "forbidden_phrase": 6,
+      "too_long": 0,
+      "certainty_changed": 292,
+      "duplicate": 570
+    },
+    "categories": {
+      "operations": 2248,
+      "market_macro": 2018,
+      "regulatory": 1545,
+      "financial": 1540,
+      "promoters_governance": 1152,
+      "customers_suppliers": 540,
+      "technology_data": 538,
+      "debt_liquidity": 527,
+      "legal_litigation": 446,
+      "competition": 338
+    }
+  },
+  "extractor": {
+    "train": 4047,
+    "ladder": {
+      "rules": {
+        "full": 0.857,
+        "body": 0.229
+      },
+      "qa_pretrained": {
+        "full": 0.357,
+        "body": 0.371
+      },
+      "qa_finetuned": {
+        "full": 0.738,
+        "body": 0.848
+      },
+      "bilstm_crf": {
+        "full": 0.488,
+        "body": 0.276
+      }
+    }
+  },
+  "classifier": {
+    "train": 9832,
+    "dev": 1060,
+    "f1": 0.8923,
+    "sd": 0.0062,
+    "gold": 0.8986,
+    "largeF1": 0.8943,
+    "largeGold": 0.875,
+    "tfidf": 0.8622
+  },
+  "student": {
+    "train": 10310,
+    "dev": 527,
+    "steps": 1290,
+    "ggufMb": 2382,
+    "gold50": {
+      "base": 16,
+      "student": 49,
+      "student8b": 30
+    },
+    "human": {
+      "base": {
+        "faithful": 0.84,
+        "plain": 3.0
+      },
+      "student": {
+        "faithful": 0.92,
+        "plain": 4.64
+      },
+      "teacher": {
+        "faithful": 0.98,
+        "plain": 4.8
+      }
+    }
+  }
+}
