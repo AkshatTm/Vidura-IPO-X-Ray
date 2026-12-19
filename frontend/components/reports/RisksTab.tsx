@@ -138,7 +138,7 @@ export function RisksTab({ docId, focus, onAsk }: { docId: string; focus?: strin
 const SEV = { high: { c: "var(--bad)", w: 100 }, medium: { c: "var(--query)", w: 62 }, low: { c: "var(--ok)", w: 28 } } as const;
 
 /** Severity as a bar with its word, so colour is never the only signal. */
-function SeverityBar({ level, importance }: { level?: Risk["seriousness"]; importance?: number | null }) {
+function SeverityBar({ level }: { level?: Risk["seriousness"] }) {
   const { t } = useT();
   if (!level) return null;
   const s = SEV[level];
@@ -148,7 +148,6 @@ function SeverityBar({ level, importance }: { level?: Risk["seriousness"]; impor
         <span className="block h-full rounded-full" style={{ width: `${s.w}%`, background: s.c }} />
       </span>
       <span className="font-medium">{t(`rk.sev.${level}`)}</span>
-      {importance != null && <span className="num text-muted">{Math.round(importance * 100)}/100</span>}
     </div>
   );
 }
@@ -215,12 +214,12 @@ function RiskCard({ docId, risk, queued, onAsk, rank }: { docId: string; risk: R
       {rank !== undefined && rank <= 7 && (
         <div className="mb-2 flex items-center gap-3">
           <span className="num grid h-7 w-7 place-items-center rounded-full bg-band text-sm font-semibold text-on-band">{rank}</span>
-          <SeverityBar level={risk.seriousness} importance={risk.importance} />
+          <SeverityBar level={risk.seriousness} />
         </div>
       )}
       <div className="flex flex-wrap items-center gap-2 text-sm">
         {cat && <span className="rounded-[4px] bg-surface-2 px-2 py-0.5">{t(cat)}</span>}
-        {risk.seriousness && <span className="text-muted">{t(`rk.sev.${risk.seriousness}`)}</span>}
+        {risk.seriousness && !(rank !== undefined && rank <= 7) && <span className="text-muted">{t(`rk.sev.${risk.seriousness}`)}</span>}
         {unusual && <span className={`rounded-[4px] px-2 py-0.5 ${unusual.key === "rk.unusual" ? "bg-stamp/15 font-medium" : "bg-surface-2"}`}>{t(unusual.key, { x: unusual.x })}</span>}
       </div>
 
