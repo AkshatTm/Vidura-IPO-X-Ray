@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "@/lib/api/client";
-import { anchorFor, categoryKey, type ReportOverview, type RiskLevel, type RisksPage } from "@/lib/report";
+import { anchorFor, categoryKey, type ReportOverview, type RiskLevel, type RisksPage, simpleFirst } from "@/lib/report";
 import { parseSod } from "@/lib/sod";
 import { useUi } from "@/lib/store";
 import { useT } from "@/lib/useT";
@@ -39,7 +39,7 @@ export function OverviewTab({ docId, report, onGo }: { docId: string; report: Re
           <SectionTitle id="ov-five">{t("ov.five")}</SectionTitle>
           {top.data && top.data.risks.length > 0 ? (
             <ol className="mt-3 divide-y divide-rule border-y border-rule">
-              {top.data.risks.slice(0, 5).map((r) => {
+              {simpleFirst(top.data.risks).slice(0, 5).map((r) => {
                 const cat = categoryKey(r.category);
                 return (
                   <li key={r.rid} className="py-3">
@@ -69,8 +69,8 @@ export function OverviewTab({ docId, report, onGo }: { docId: string; report: Re
       </div>
 
       <aside className="order-first lg:order-none lg:col-start-2 lg:row-start-1">
-        <div className="lg:sticky lg:top-40">
-          {level.data ? <RiskLevelCard level={level.data} onReason={onGo} /> : <NotReady text={level.isError ? t("ov.noRiskLevel") : null} />}
+        <div className="lg:sticky lg:top-[8.5rem]">
+          {level.data ? <RiskLevelCard level={level.data} /> : <NotReady text={level.isError ? t("ov.noRiskLevel") : null} />}
         </div>
       </aside>
     </div>

@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { ErrorBlock } from "@/components/ui/ErrorBlock";
 import { apiGet, apiSend, type Schemas } from "@/lib/api/client";
-import { anchorFor, categoryKey, plainState, unusualness, type Risk, type RisksPage } from "@/lib/report";
+import { anchorFor, categoryKey, plainState, simpleFirst, unusualness, type Risk, type RisksPage } from "@/lib/report";
 import { useT } from "@/lib/useT";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -53,7 +53,8 @@ export function RisksTab({ docId, focus, onAsk }: { docId: string; focus?: strin
   const TOP = 7;
   const filtered = !!category || !!q || unusualOnly;
   const collapsed = !showAll && !filtered && sort === "importance" && page.risks.length > TOP;
-  const visible = collapsed ? page.risks.slice(0, TOP) : page.risks;
+  const ordered = sort === "importance" ? simpleFirst(page.risks) : page.risks;
+  const visible = collapsed ? ordered.slice(0, TOP) : ordered;
 
   return (
     <section aria-labelledby="rk-title" className="space-y-5">

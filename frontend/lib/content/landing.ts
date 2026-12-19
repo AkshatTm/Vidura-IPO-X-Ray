@@ -11,7 +11,7 @@ export const LANDING = {
   "land.cta": "X-ray an IPO",
   "land.sample": "See a sample report",
   "land.how": "How it works",
-  "land.free": "Free. Sign in with Google to upload. Runs on open-source models.",
+  "land.free": "Free to browse. Every report was made by open-source models.",
   "land.kicker": "IPO X-ray for Indian retail investors",
   "land.reel.alt": "Animation: Vidura reads the cover page of a made-up Red Herring Prospectus, zooms in on the total issue size, lifts out {value}, and shows it as a fact that matches page 1.",
   "land.reel.label": "Total issue size",

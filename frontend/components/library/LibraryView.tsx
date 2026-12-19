@@ -77,7 +77,7 @@ export function LibraryView() {
   return (
     <div className="py-10 md:py-14">
       <header className="mb-8 max-w-2xl">
-        <h1 className="text-3xl font-semibold tracking-tight">{t("lib.title")}</h1>
+        <h1 className="page-title">{t("lib.title")}</h1>
         {data && <p className="mt-2 text-muted">{t(STATIC ? "lib.sub.static" : "lib.sub", { n: data.length })}</p>}
       </header>
 

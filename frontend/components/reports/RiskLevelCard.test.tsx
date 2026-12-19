@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { RiskLevel } from "@/lib/report";
 import { RiskLevelCard } from "./RiskLevelCard";
 
@@ -22,15 +22,13 @@ const LEVEL = {
 const DISCLAIMER = /It is not a recommendation to apply, buy or avoid/;
 
 describe("RiskLevelCard", () => {
-  it("shows the level, the percentile line, reasons and the fixed disclaimer", async () => {
-    const onReason = vi.fn();
-    render(<RiskLevelCard level={LEVEL} onReason={onReason} />);
+  it("shows the level, the percentile line and the fixed disclaimer (no reasons list)", async () => {
+    render(<RiskLevelCard level={LEVEL} />);
     expect(screen.getByRole("heading", { name: "Risk level: High" })).toBeInTheDocument();
     expect(screen.getByText("More disclosed risk than 82% of 312 past Indian IPOs.")).toBeInTheDocument();
     expect(screen.getByText(DISCLAIMER)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /close/i })).not.toBeInTheDocument();
-    await userEvent.click(screen.getByText("Who gets the IPO money · +2"));
-    expect(onReason).toHaveBeenCalledWith("#redflag-RF04");
+    expect(screen.queryByText("Why")).not.toBeInTheDocument();
   });
   it("behind a click: level hidden, disclaimer visible before and after", async () => {
     render(<RiskLevelCard level={{ ...LEVEL, behind_click: true }} onReason={() => {}} />);

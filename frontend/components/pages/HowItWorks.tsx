@@ -79,7 +79,7 @@ export function HowItWorks() {
   const { t } = useT();
   return (
     <div className="py-12 md:py-16">
-      <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-[2.5rem]">{t("how.title")}</h1>
+      <h1 className="page-title">{t("how.title")}</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">{t("how.intro")}</p>
       <Flow prefix="p" count={6} heading={t("how.row1")} image={{ src: "/images/how-documents.webp", alt: "A tall stack of printed offer documents with a blue paper clip on the top page." }} />
       <Flow prefix="q" count={5} heading={t("how.row2")} image={{ src: "/images/how-ledger.webp", alt: "An open ledger with a brass magnifying glass resting on its ruled page." }} />

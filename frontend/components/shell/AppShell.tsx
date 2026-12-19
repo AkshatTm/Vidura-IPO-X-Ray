@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { DemoMode } from "@/components/demo/DemoMode";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { StaticNotice } from "@/components/ui/StaticNotice";
 import { ToastHost } from "@/components/ui/ToastHost";
 import { useT } from "@/lib/useT";
@@ -24,9 +25,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {t("nav.skip")}
       </a>
+      <SmoothScroll />
       <NavBar />
       <ColdStartBanner />
-      <main id="main" className={home ? "w-full flex-1" : `mx-auto w-full flex-1 px-4 md:px-6 ${wide ? "max-w-[1760px]" : "max-w-[1120px]"}`}>
+      <main id="main" className={home ? "w-full flex-1" : `mx-auto w-full flex-1 px-5 pt-6 md:px-10 md:pt-12 ${wide ? "max-w-[1760px]" : "max-w-[1240px]"}`}>
         {children}
       </main>
       <Footer />

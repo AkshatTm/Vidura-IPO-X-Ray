@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { Drawer } from "@/components/ui/Drawer";
 import { RiskGauge } from "./ReportCharts";
-import { anchorFor, topReasons, type RiskLevel } from "@/lib/report";
+import { type RiskLevel } from "@/lib/report";
 import { useT } from "@/lib/useT";
 
 /**
  * Risk level card (B05 §5.3). The disclaimer is always shown and has no close control; with
  * `behind_click` the level waits for "Show the risk level", the disclaimer stays visible.
  */
-export function RiskLevelCard({ level, onReason }: { level: RiskLevel; onReason: (hash: string) => void }) {
+export function RiskLevelCard({ level }: { level: RiskLevel; onReason?: (hash: string) => void }) {
   const { t } = useT();
   const [shown, setShown] = useState(!level.behind_click);
   const [how, setHow] = useState(false);
@@ -31,27 +31,6 @@ export function RiskLevelCard({ level, onReason }: { level: RiskLevel; onReason:
             n > 0 && <p className="mt-4 text-sm text-muted">{t("rl.noPercentile")}</p>
           )}
           {level.provisional && <p className="mt-2 text-xs text-muted">{t("rl.provisional")}</p>}
-          {level.reasons.length > 0 && (
-            <div className="mt-5 border-t border-rule pt-4">
-              <h3 className="text-sm font-semibold">{t("rl.why")}</h3>
-              <ul className="mt-2 space-y-1.5 text-sm">
-                {topReasons(level).map((r) => (
-                  <li key={`${r.source}-${r.id}`}>
-                    <a
-                      href={`#${anchorFor(r.source, r.id)}`}
-                      className="underline decoration-rule underline-offset-4 hover:decoration-stamp"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onReason(`#${anchorFor(r.source, r.id)}`);
-                      }}
-                    >
-                      {r.source === "override" ? t("rl.override", { label: r.label }) : t("rl.reason", { label: r.label, points: r.points })}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </>
       ) : (
         <>
