@@ -18,7 +18,7 @@ Tailwind CSS 4. Versions are pinned in `frontend/package.json`.
 | `/lab` | `app/lab/page.tsx` | Models: the three fine-tuned models, then every result |
 | `/about` | `app/about/page.tsx` | Who made it, contact, limits, licences |
 
-The last four share `components/story/`. `ScrollStage` pins a Three.js scene (`components/three/`) while the
+Any other address shows `app/not-found.tsx`. The last four share `components/story/`. `ScrollStage` pins a Three.js scene (`components/three/`) while the
 text scrolls over it. With reduced motion or without WebGL the same text is a plain list and no canvas loads.
 The diagrams are the Mermaid blocks of [How it was built](../how-it-was-built.md), turned into SVG by
 `pnpm diagrams`, so no Mermaid code reaches the browser. Their numbers come from

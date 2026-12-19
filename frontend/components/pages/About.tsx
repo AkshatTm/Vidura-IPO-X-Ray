@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Band } from "@/components/story/Band";
+import { NameStory } from "@/components/story/NameStory";
 import { Ambient } from "@/components/three/Ambient";
 import { Rich } from "@/components/ui/Rich";
 import { ABOUT, LINKS } from "@/lib/content/build";
@@ -54,6 +55,7 @@ export function About() {
       </section>
 
       <Band heading={ABOUT.whyH} lead={ABOUT.why.map((p) => <p key={p}>{p}</p>)} />
+      <NameStory />
 
       <section aria-labelledby="skills-h" className="border-t border-rule">
         <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-10 md:py-28">
@@ -90,7 +92,7 @@ export function About() {
           <div>
             <h2 className="text-2xl font-semibold">{t("about.limits.h")}</h2>
             <ul className="mt-5 list-disc space-y-2 pl-5 text-muted">
-              {([1, 2, 4, 5, 6, 7, 8] as const).map((n) => (
+              {([1, 2, 4, 9, 5, 6, 7, 8] as const).map((n) => (
                 <li key={n}>{t(`about.limits.${n}` as StringKey)}</li>
               ))}
             </ul>

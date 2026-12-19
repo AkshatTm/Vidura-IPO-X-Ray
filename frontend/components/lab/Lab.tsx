@@ -1,29 +1,20 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useLab, useLabB } from "@/lib/api/hooks";
 import { useT } from "@/lib/useT";
 import { LabExtractor } from "./LabExtractor";
 import { ModelCards } from "@/components/story/ModelCards";
-import { SceneBox } from "@/components/story/SceneBox";
+import { Bars } from "@/components/story/Bars";
+import { ModelScale } from "@/components/story/ModelScale";
+import { OtherMethods } from "@/components/story/OtherMethods";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import type { ScaleModel } from "@/components/three/ModelScaleScene";
-import { LINKS, MODELS } from "@/lib/content/build";
+import { BUILD, LINKS, MODELS, OTHER_ML } from "@/lib/content/build";
 import { LabFrame } from "./LabFrame";
 import { LabChecks, LabClassifier, LabNovelty, LabSegmentation } from "./LabPhase2";
 import { LabBench } from "./LabBench";
 import { LabRewrites, LabRiskLevelCheck, LabSpeedCost } from "./LabPhase2More";
 import { LabRetrieval } from "./LabRetrieval";
 import { LabVerifier, LabWeak } from "./LabVerifier";
-
-const ModelScaleScene = dynamic(() => import("@/components/three/ModelScaleScene"), { ssr: false });
-
-const SCALE: ScaleModel[] = [
-  { name: "Gemma 31B", note: "the teacher, not shipped", billions: 31, pos: [-1.35, 0.45, 0], taught: false },
-  { name: "Student", note: "4B", billions: 4, pos: [1.35, 0.95, 0.3], taught: true },
-  { name: "Risk classifier", note: "0.18B", billions: 0.184, pos: [1.7, -0.75, 0.5], taught: true },
-  { name: "Extractor", note: "0.18B, taught by rules", billions: 0.184, pos: [0.2, -1.65, 0.6], taught: false },
-];
 
 function Hero() {
   return (
@@ -35,31 +26,9 @@ function Hero() {
           <p className="mt-7 max-w-[38ch] text-[1.12rem] leading-relaxed text-on-band-muted">{MODELS.sub}</p>
           <p className="mt-6 text-sm text-on-band-muted">{MODELS.scaleNote}</p>
         </div>
-        <div role="img" aria-label={MODELS.scaleLabel} className="pb-8 md:pb-0">
-          <SceneBox className="relative h-[58svh] md:h-[74svh]" fallback={<ScaleStill />}>
-            {(active) => <ModelScaleScene models={SCALE} active={active} />}
-          </SceneBox>
-        </div>
+        <ModelScale />
       </div>
     </section>
-  );
-}
-
-/** The same comparison without WebGL: circles whose volume follows the parameter count. */
-function ScaleStill() {
-  return (
-    <div className="flex h-full flex-wrap content-center items-center justify-center gap-5">
-      {SCALE.map((m, i) => {
-        const d = `calc(${Math.cbrt(m.billions / 31).toFixed(3)} * min(11rem, 44vw))`;
-        return (
-          <div key={m.name} className="text-center text-xs text-on-band-muted">
-            <div className={`mx-auto rounded-full border ${i ? "border-stamp bg-stamp/25" : "border-white/40"}`} style={{ width: d, height: d }} />
-            <span className="mt-2 block font-medium text-on-band">{m.name}</span>
-            {m.note}
-          </div>
-        );
-      })}
-    </div>
   );
 }
 
@@ -77,8 +46,30 @@ export function Lab() {
     <>
     <Hero />
     <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-10 md:px-10 md:pt-16">
-      <h2 className="sr-only">{MODELS.title}</h2>
+      <section id="distillation" aria-labelledby="distil-h" className="grid scroll-mt-20 gap-x-16 gap-y-10 pb-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:pb-24">
+        <div>
+          <h2 id="distil-h" className="text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+            {MODELS.distil.h}
+          </h2>
+          <div className="mt-6 max-w-[60ch] space-y-4 text-[1.08rem] leading-relaxed text-muted">
+            {MODELS.distil.b.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </div>
+        <div className="md:self-center">
+          <Bars {...MODELS.distil.chart} />
+        </div>
+      </section>
+      <h2 className="sr-only">{BUILD.models.h}</h2>
       <ModelCards />
+      <section id="methods" aria-labelledby="methods-h" className="scroll-mt-20 border-t border-rule py-16 md:py-24">
+        <h2 id="methods-h" className="text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+          {OTHER_ML.h}
+        </h2>
+        <p className="mt-5 max-w-[58ch] text-[1.08rem] text-muted">{OTHER_ML.b}</p>
+        <OtherMethods />
+      </section>
       <h2 className="mt-16 text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{MODELS.resultsH}</h2>
       <p className="mb-12 mt-5 max-w-[58ch] text-[1.08rem] text-muted">{MODELS.resultsB}</p>
       {loading ? (

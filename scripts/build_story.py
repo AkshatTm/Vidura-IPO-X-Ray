@@ -91,6 +91,31 @@ def extractor() -> dict[str, Any]:
     }
 
 
+def other() -> dict[str, Any]:
+    """Scores of the smaller models and methods around the three fine-tuned ones."""
+    methods = _load("retrieval.json")["methods"]
+    guard = _load("guard_compare.json")
+    nov = _load("b/novelty.json")
+    return {
+        "recall1": {k: round(v["test"]["all"]["recall@1"]["mean"], 3) for k, v in methods.items()},
+        "guard": {
+            "n": guard["n_test"],
+            "train": _load("guard_clf.json")["seeds"]["42"]["n_train"],
+            **{
+                k: {
+                    "blocked": guard[k]["overall"]["block_rate"]["hits"],
+                    "advice": guard[k]["overall"]["block_rate"]["n"],
+                    "falseBlocks": guard[k]["overall"]["false_block_rate"]["hits"],
+                    "facts": guard[k]["overall"]["false_block_rate"]["n"],
+                }
+                for k in ("keyword", "muril")
+            },
+        },
+        "noveltyRated": nov["n_rated"],
+        "bilstmParams": _load("bilstm_metrics-42.json")["n_params"],
+    }
+
+
 def stats() -> dict[str, Any]:
     """Every number the two pages show."""
     filt = _load("c/teacher_full_filter_report.json")
@@ -121,6 +146,7 @@ def stats() -> dict[str, Any]:
             "largeGold": large["test_macro_f1_mean"],
             "tfidf": round(tfidf["dev"]["macro_f1"], 4),
         },
+        "other": other(),
         "student": {
             "train": train["n_train"],
             "dev": train["n_dev"],

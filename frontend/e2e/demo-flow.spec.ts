@@ -47,7 +47,7 @@ test("demo mode: hotkeys 1 to 7", async ({ page }) => {
 
   await press(page, "7");
   await expect(page).toHaveURL(/\/lab/);
-  await expect(page.getByRole("heading", { level: 1, name: "Model Lab" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "The models" })).toBeVisible();
 
   await press(page, "0");
   await expect(page).toHaveURL(/\/ipos\?demo=1/);

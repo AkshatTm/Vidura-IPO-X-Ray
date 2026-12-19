@@ -7,6 +7,7 @@ export const BUILD_STATS = stats;
 const n = (x: number) => x.toLocaleString("en-IN");
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const s = stats;
+const units = (key: string) => (s.compute.jobs.find((j) => j.key === key)?.units ?? 0).toFixed(1);
 const droppedTotal = s.teacher.total - s.teacher.kept;
 
 export const LINKS = {
@@ -60,7 +61,7 @@ export const BUILD = {
   flow: {
     h: "Two sources of labels, three models",
     b: [
-      "Gemma taught the risk classifier and the student. The extractor learned a different way. Rules read the fixed sentence on a prospectus cover, then the same values were searched for deeper in the document, which produced thousands of question and answer pairs with nobody labelling them.",
+      "Gemma taught the risk classifier and the student, which is called knowledge distillation. The extractor learned a different way. Rules read the fixed sentence on a prospectus cover, then the same values were searched for deeper in the document, which produced thousands of question and answer pairs with nobody labelling them.",
       "I chose Gemma in a blind bake-off. Three models rewrote the same risks. A separate AI rater scored them without knowing which model wrote what, and I reviewed its ratings. Gemma kept the meaning in 49 of 50, against 45 and 44 for the two Qwen models.",
     ],
     label:
@@ -97,6 +98,7 @@ export const BUILD = {
       },
       { what: "int8 classifier", result: "Smaller file, wrong answers. At default settings it agreed with the original on 5% of rows." },
       { what: "Extractor v2", result: "More training data made it better at copying my rules and worse on values I had checked by hand." },
+      { what: "MuRIL advice guard", result: `It caught every request for advice and blocked ${s.other.guard.muril.falseBlocks} of ${s.other.guard.muril.facts} ordinary questions too. A keyword list did better.` },
     ],
   },
   software: {
@@ -125,7 +127,7 @@ export const BUILD = {
     h: "What I can and can't claim",
     items: [
       `The student kept the meaning in ${pct(s.student.human.student.faithful)} of 50 rewrites. The untuned model managed ${pct(s.student.human.base.faithful)} and Gemma ${pct(s.student.human.teacher.faithful)}. I was the only rater.`,
-      "I have not tested Vidura against hosted frontier models. I planned to and ran out of time.",
+      "I have not tested Vidura against hosted frontier models, so I can't say how close it gets to them.",
       "Plain rules beat the student at reading facts and red flags, so the product uses rules for both.",
       "The test sets are small. AI drafted part of them and I checked the drafts.",
     ],
@@ -136,7 +138,7 @@ export const BUILD = {
 export const MODELS = {
   title: "The models",
   sub: "Three fine-tuned transformers, one borrowed teacher, and every score I have, including the bad ones.",
-  scaleNote: "Volumes are to scale by number of parameters.",
+  scaleNote: "Volumes are to scale by number of parameters. Point at a model, or tap it, to see how it was trained.",
   scaleLabel: "Gemma 31B drawn beside the student, the classifier and the extractor, with volumes in proportion to their parameter counts.",
   cards: [
     {
@@ -203,8 +205,118 @@ export const MODELS = {
       note: "The checks cover numbers, certainty, length and advice wording. They do not catch every change in meaning.",
     },
   ],
+  // same order as SCALE in components/story/ModelScale.tsx
+  facts: [
+    {
+      name: "Gemma 4 31B, the teacher",
+      rows: [
+        ["Model", "Gemma-4-31B-it by Google, used as released"],
+        ["Ran on", "Colab G4: RTX PRO 6000 Blackwell, 96 GB, in full bf16"],
+        ["Job", `Labelled ${n(s.teacher.total)} risks, of which ${n(s.teacher.kept)} passed the checks`],
+        ["Cost", `${units("teacher")} compute units`],
+      ],
+    },
+    {
+      name: "Student",
+      rows: [
+        ["Model", "Qwen3-4B-Instruct with a LoRA adapter, r=16"],
+        ["Trained on", `Colab G4, ${units("student")} compute units`],
+        ["Learned from", `${n(s.student.train)} rewrites by Gemma`],
+        ["Runs on", `A 4 GB laptop GPU, as a ${(s.student.ggufMb / 1000).toFixed(1)} GB file`],
+      ],
+    },
+    {
+      name: "Risk classifier",
+      rows: [
+        ["Model", "DeBERTa-v3-base, fully fine-tuned"],
+        ["Trained on", "Kaggle T4, 3 seeds, no compute units"],
+        ["Learned from", `${n(s.classifier.train)} risks labelled by Gemma`],
+        ["Runs on", "The CPU, through ONNX"],
+      ],
+    },
+    {
+      name: "Extractor",
+      rows: [
+        ["Model", "DeBERTa-v3-base, already tuned for question answering on SQuAD 2"],
+        ["Trained on", "Kaggle GPUs, 3 seeds, no compute units"],
+        ["Learned from", `${n(s.extractor.train)} examples made by rules, none by Gemma`],
+        ["Runs", "Offline, on the showcase IPOs"],
+      ],
+    },
+  ],
+  distil: {
+    h: "Knowledge distillation",
+    b: [
+      "Gemma 31B needs a data-centre GPU, and the report has to run on a laptop. Knowledge distillation is the bridge. The large model does the work once, and a small model learns to give the same answers.",
+      "I used the plain form of it. The student trains on the text Gemma finished, after the checks, and never sees the probabilities behind each word. That also gets around a practical problem, since Gemma and Qwen split text into different tokens. The risk classifier learned the same way, from Gemma's category labels.",
+      "The extractor is the exception. Its labels came from rules, which is called weak supervision.",
+    ],
+    chart: {
+      title: "Rewrites that kept the meaning, out of 50 I rated blind",
+      max: 1,
+      bars: [
+        { label: "Qwen3-4B before training", v: s.student.human.base.faithful, show: pct(s.student.human.base.faithful) },
+        { label: "Student, after learning from Gemma", v: s.student.human.student.faithful, show: pct(s.student.human.student.faithful), main: true },
+        { label: "Gemma 31B, the teacher", v: s.student.human.teacher.faithful, show: pct(s.student.human.teacher.faithful) },
+      ],
+    },
+  },
   resultsH: "All results",
   resultsB: "Measured on IPOs the models never trained on. Each table is drawn from a result file in the repository.",
+} as const;
+
+const o = s.other;
+const ladder = s.extractor.ladder;
+
+export const OTHER_ML = {
+  h: "The rest of the machine learning",
+  b: "The three models above are the ones I trained for the product. These are the parts around them, and the ones that lost.",
+  groups: [
+    {
+      h: "Working in the product",
+      rows: [
+        { what: "BM25", job: "Keyword search", b: `Finds candidate passages for a chat question. Alone, it puts the right passage first for ${pct(o.recall1.bm25)} of the test questions.` },
+        {
+          what: "bge-reranker-v2-m3",
+          job: "Cross-encoder, used as released",
+          b: `Reads the question with each of the top 20 passages and puts the best one first. With keyword and meaning search together in front of it, first place was right ${pct(o.recall1["hybrid+rerank"])} of the time. The product puts it behind BM25 alone to save memory, and I have not scored that pairing.`,
+        },
+        {
+          what: "bge-m3",
+          job: "Embeddings, used as released",
+          b: `Turns each risk into a vector and compares it with risks from 440 past IPOs, which is how a risk gets marked unusual. I set the cutoff by rating ${o.noveltyRated} pairs by hand.`,
+        },
+        {
+          what: "Advice guard",
+          job: "Keyword rules",
+          b: `Stops "should I apply?" before any model runs. On ${o.guard.n} test questions it blocked all ${o.guard.keyword.advice} that asked for advice and none of the others. I wrote the rules after seeing those questions, so expect less on new wording.`,
+        },
+        { what: "Docling", job: "Layout and table models, used as released", b: "Reads tables that have no ruled lines. It is an optional part of the offline build. Without it, PyMuPDF does the job." },
+      ],
+    },
+    {
+      h: "Tried and left out",
+      rows: [
+        {
+          what: "MuRIL advice guard",
+          job: "A fourth transformer I fine-tuned",
+          b: `Trained on ${o.guard.train} questions in English, Hindi and Hinglish. It caught every request for advice, and also blocked ${o.guard.muril.falseBlocks} of ${o.guard.muril.facts} ordinary questions. The keyword rules stayed.`,
+        },
+        {
+          what: "BiLSTM-CRF",
+          job: "Trained from scratch",
+          b: `A classic tagger with ${(o.bilstmParams / 1e6).toFixed(2)} million parameters, as a baseline for the extractor. With the cover hidden it read ${pct(ladder.bilstm_crf.body)} of the facts, against ${pct(ladder.qa_finetuned.body)} for the fine-tuned DeBERTa.`,
+        },
+        { what: "TF-IDF with logistic regression", job: "Baseline", b: `Word counts and a linear model reach ${s.classifier.tfidf.toFixed(3)} macro-F1 on risk categories. The fine-tuned classifier gets ${s.classifier.f1.toFixed(3)}.` },
+        {
+          what: "Dense and hybrid search",
+          job: "bge-m3 vectors, merged with BM25",
+          b: `Search by meaning alone was right first for ${pct(o.recall1.dense)} of questions, and merged with BM25 for ${pct(o.recall1.hybrid)}. It is switched off in the laptop version to save memory.`,
+        },
+        { what: "Whisper", job: "Hindi speech to text", b: "An early version took spoken questions in Hindi. I removed it when the product became English only." },
+      ],
+    },
+  ],
 } as const;
 
 export const HOW = {
@@ -215,7 +327,7 @@ export const HOW = {
     { h: "Read every word", b: "A PDF stores characters and positions, with no idea of a paragraph. Vidura keeps the box around every word, which is how it can highlight the source of a number later." },
     { h: "Find the chapters", b: "The contents page and the headings give the risk factors, the offer, the share capital and the financial tables." },
     { h: "Pick out the facts", b: "Rules read the price band, the issue size and three years of accounts. They know that Indian filings switch between lakh, crore and million. Then 13 red-flag checks run on the results." },
-    { h: "Sort the risks", b: "The risk chapter is split into separate risks. A fine-tuned DeBERTa gives each one a category and a seriousness band, and a search through 440 past IPOs marks the unusual ones." },
+    { h: "Sort the risks", b: "The risk chapter is split into separate risks. A fine-tuned DeBERTa gives each one a category and a seriousness band, and bge-m3 embeddings compare it with risks from 440 past IPOs to mark the unusual ones." },
     { h: "Write the report", b: "A fine-tuned Qwen3-4B rewrites the most important risks in plain English. If a rewrite changes a number or drops a \"may\", the report shows the original." },
   ],
   uploadH: "The same thing as a diagram",
@@ -223,9 +335,9 @@ export const HOW = {
   uploadLabel:
     "Diagram: a PDF is read and split into chapters. Facts and financials feed the red flags and the risk level. Risk factors go to the classifier, then the student rewrites them. Everything meets in the report, along with a chat index.",
   answerH: "When you ask a question",
-  answerB: "The last step matters most. A language model can write a wrong number with confidence, so plain code compares each number with the page the answer cites.",
+  answerB: "The last step matters most. A language model can write a wrong number with confidence, so plain code compares each number with the page the answer cites. Before that, a keyword guard turns away requests for advice, BM25 search picks 20 passages, and a reranker puts the best ones first.",
   answerLabel:
-    "Diagram: a question that asks for advice is refused. Otherwise Vidura finds the best pages, the student writes an answer, and code compares every number with the cited page and marks it as matching, not checkable or not matching.",
+    "Diagram: a question that asks for advice is refused. Otherwise BM25 search and a reranker find the best pages, the student writes an answer, and code compares every number with the cited page and marks it as matching, not checkable or not matching.",
   checkH: "One number, checked",
   checkB: "The answer says one thing and the page says another. Both are the same amount.",
   faqH: "Questions",
@@ -237,9 +349,18 @@ export const ABOUT = {
   sub: "I study computer science at Lovely Professional University. I'm looking for software engineering roles, and for machine learning and NLP work, as an intern or at entry level.",
   whyH: "Why I made this",
   why: [
-    "An IPO filing in India runs to hundreds of pages, and the facts that matter to a small investor are scattered through it in legal English. Vidura began as my project for a deep learning course, CSE472, and grew into a full product.",
-    "The name comes from the Mahabharata. Vidura was the minister who saw trouble early and said so.",
+    "An IPO filing in India runs to hundreds of pages, and the facts that matter to a small investor are scattered through it in legal English. Vidura began as my project for a course called Deep Learning for Natural Language Processing, and grew into a full product.",
   ],
+  name: {
+    h: "Why it's called Vidura",
+    b: [
+      "In the Mahabharata, Vidura is the minister and half-brother of the blind king Dhritarashtra. His job is to tell the king what he would rather not hear. He warned him against the game of dice that led to the war, and the king let it go ahead.",
+      "Another of his warnings fits this project even better. The Kauravas built their cousins, the Pandavas, a handsome palace out of lac and other things that burn. They meant to set it alight with the family asleep inside. Vidura knew what the walls were made of, so he warned the Pandavas in words only they would understand. Then he sent a miner, who dug the tunnel they escaped through.",
+      "An IPO filing also has a polished front, and the risks are written down inside it, hundreds of pages in. Vidura the app reads the walls and tells you what they are made of. It gives no verdict on the IPO. The minister only advised too, and the decision stayed with the king.",
+    ],
+    label: "A palace drawn in points of light. A light moves across it and shows fuel glowing inside the walls. The ground is cut open below it, and six lights move through a tunnel that runs down from the floor, under the house and out beyond the wall.",
+    caption: "The house of lac, and the way out",
+  },
   skillsH: "What this project shows",
   skills: [
     { h: "Backend", b: "A FastAPI service with resumable background jobs, event streams, versioned caching and a typed API.", href: "https://github.com/AkshatTm/Vidura-IPO-X-Ray/tree/main/src/vidura", link: "Python package" },

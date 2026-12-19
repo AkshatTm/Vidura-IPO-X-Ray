@@ -24,13 +24,15 @@ export const PAGES = {
   "about.limits.6": "The risk level compares disclosures with past IPOs. It is not a prediction or a recommendation.",
   "about.limits.7": "Plain-English rewrites can miss nuance; the original is always one click away.",
   "about.limits.8": "'Unusual' means rare among IPOs from 2018 to 2023, so very recent kinds of risk can look more unusual than they are.",
+  "about.limits.9": "It has not been compared with hosted frontier models.",
   "about.advice.h": "Not investment advice",
   "about.licence.h": "Licences",
-  "about.licence.b": "Code: MIT. Training data and the trained model: CC BY-NC-SA 4.0 (non-commercial).",
+  "about.licence.b": "Code: GNU AGPL 3.0. You may use and change it for free. If you share a copy, or run a changed version as a service, keep the credit and publish your source under the same licence. Training data and the trained model: CC BY-NC-SA 4.0 (non-commercial).",
 
   // 11 404 and 500
-  "nf.title": "This page doesn't exist.",
-  "nf.body": "The link may be old. Try the IPO list.",
+  "nf.title": "Page 404 is missing",
+  "nf.body": "This filing goes from 403 straight to 405. The link may be old, or the address has a typo in it.",
+  "nf.scene": "A row of document pages numbered 400 to 408. The place for page 404 is empty.",
   "nf.cta": "Browse IPOs",
   "err500.title": "Something broke on our side.",
   "err500.body": "Reloading usually fixes it. If not, the demo pages still work.",

@@ -37,6 +37,10 @@ seriousness level and a plain-English rewrite for each. I picked it in a blind b
 Qwen3-32B and Qwen3.8-27B, scored by a separate AI rater whose ratings I reviewed. Automatic checks then dropped every row with broken JSON, a changed number,
 a lost "may" or "could", advice wording or a duplicate rewrite. 10,892 rows survived.
 
+This is knowledge distillation in its plain form. The student trains on the teacher's finished text and
+the classifier on its category labels; neither sees the teacher's word probabilities. The extractor is
+different: learning from labels made by rules is weak supervision.
+
 ## The three models
 
 | | Extractor | Risk classifier | Student |
@@ -74,6 +78,24 @@ Colab bills GPU time in compute units. A G4 runtime, which is an NVIDIA RTX PRO 
 
 The teacher row also covers the pre-fill of two gold sets, which ran in the same session. The extractor
 and the base classifier trained on Kaggle's free GPUs, which have no compute units.
+
+## The other models and methods
+
+| Part | What it does | Status |
+| --- | --- | --- |
+| BM25 | Keyword search over the document for the chat | in the product |
+| `BAAI/bge-reranker-v2-m3` | Puts the best of the top 20 passages first | in the product, used as released |
+| `BAAI/bge-m3` | Embeds each risk and compares it with 440 past IPOs to mark the unusual ones | in the product, used as released |
+| Keyword advice guard | Refuses requests for advice before any model runs | in the product |
+| Docling | Reads tables without ruled lines | optional, offline build |
+| MuRIL advice guard | Fine-tuned to spot requests for advice | dropped |
+| BiLSTM-CRF | Tagger trained from scratch, baseline for the extractor | dropped |
+| TF-IDF with logistic regression | Baseline for the classifier | dropped |
+| Dense and hybrid search | Search by meaning, merged with BM25 | off in the laptop profile |
+| faster-whisper | Hindi speech to text | removed when the product became English only |
+
+Scores: [reranker and retrieval](model_cards/reranker.md), [advice guard](model_cards/guard_muril.md),
+[BiLSTM-CRF](model_cards/bilstm_crf.md) and [evaluation](evaluation.md).
 
 ## What I measured and dropped
 
@@ -114,7 +136,7 @@ Details: [pipeline](architecture/pipeline.md) and [jobs](architecture/jobs.md).
 flowchart LR
   Q[Question] --> G{Asks for advice?}
   G -->|yes| D[Refuse and say why]
-  G -->|no| H[Find the best pages]
+  G -->|no| H[BM25 search, then a reranker]
   H --> A([Student writes an answer])
   A --> V[Compare every number with the cited page]
   V --> M[Matches, could not check, or does not match]
@@ -151,7 +173,7 @@ this page ([project history](history.md)).
 
 - The student's rewrites kept the meaning in 92 % of 50 blind-rated risks. Its teacher scored 98 % and
   the untuned base model 84 %. I rated the student myself, on one seed.
-- I have not measured Vidura against hosted frontier models. That comparison was planned and cut.
+- I have not measured Vidura against hosted frontier models, so I can't say how close it gets to them.
 - On [Vidura Bench](evaluation/bench.md), rules beat the student at reading facts and red flags. The
   product uses rules for both.
 - The test sets are small, and AI drafted some labels before I checked them.

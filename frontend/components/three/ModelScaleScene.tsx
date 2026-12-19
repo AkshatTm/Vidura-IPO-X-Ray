@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { Color, EdgesGeometry, IcosahedronGeometry, InstancedMesh, Object3D, QuadraticBezierCurve3, Vector3, type Group } from "three";
-import { placeLabels } from "./placeLabels";
+import { placeCard, placeLabels } from "./placeLabels";
 
 export type ScaleModel = { name: string; note: string; billions: number; pos: [number, number, number]; taught: boolean };
 
@@ -14,21 +14,51 @@ const R_TEACHER = 1.5;
 /** Radius from parameter count, so volume is to scale. */
 const radius = (b: number, top: number) => R_TEACHER * Math.cbrt(b / top);
 
-function Body({ r, pos, hot, speed }: { r: number; pos: [number, number, number]; hot: boolean; speed: number }) {
+type Pick = (i: number | null) => void;
+type BodyProps = {
+  r: number;
+  pos: [number, number, number];
+  hot: boolean;
+  speed: number;
+  state: "on" | "dim" | "rest";
+  onOver: (on: boolean) => void;
+  onTap: () => void;
+};
+
+function Body({ r, pos, hot, speed, state, onOver, onTap }: BodyProps) {
   const g = useRef<Group>(null);
+  const rest = hot ? 0.9 : 0.34;
+  const opacity = state === "on" ? 1 : state === "dim" ? rest * 0.4 : rest;
   const edges = useMemo(() => new EdgesGeometry(new IcosahedronGeometry(r, r > 1 ? 3 : r > 0.5 ? 2 : 1), 1), [r]);
   useEffect(() => () => edges.dispose(), [edges]);
   useFrame((_, dt) => {
-    if (g.current) g.current.rotation.y += dt * speed;
+    if (g.current) g.current.rotation.y += dt * speed * (state === "on" ? 3 : 1);
   });
   return (
     <group ref={g} position={pos} rotation={[0.3, 0, 0.1]}>
       <lineSegments geometry={edges}>
-        <lineBasicMaterial color={hot ? HOT : PAPER} transparent opacity={hot ? 0.9 : 0.34} toneMapped={false} />
+        <lineBasicMaterial color={hot ? HOT : PAPER} transparent opacity={opacity} toneMapped={false} />
       </lineSegments>
       <mesh>
         <icosahedronGeometry args={[r * 0.97, 3]} />
         <meshBasicMaterial color="#0d0c10" transparent opacity={0.72} />
+      </mesh>
+      {/* a larger invisible target, so the small models are easy to point at */}
+      <mesh
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          if (e.pointerType === "mouse") onOver(true);
+        }}
+        onPointerOut={(e) => {
+          if (e.pointerType === "mouse") onOver(false);
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          onTap();
+        }}
+      >
+        <sphereGeometry args={[Math.max(r, 0.44), 16, 12]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
     </group>
   );
@@ -71,7 +101,9 @@ function Labels({ models, count }: { models: ScaleModel[]; count: number }) {
   );
 }
 
-function World({ models, tags }: { models: ScaleModel[]; tags: RefObject<HTMLDivElement | null> }) {
+type Props = { models: ScaleModel[]; picked: number | null; onPick: Pick; card: RefObject<HTMLDivElement | null> };
+
+function World({ models, tags, picked, onPick, card }: Props & { tags: RefObject<HTMLDivElement | null> }) {
   const g = useRef<Group>(null);
   const size = useThree((s) => s.size);
   const v = useMemo(() => new Vector3(), []);
@@ -88,11 +120,26 @@ function World({ models, tags }: { models: ScaleModel[]; tags: RefObject<HTMLDiv
       o.localToWorld(v).project(s.camera);
       return `translate(${((v.x + 1) / 2) * size.width}px, ${((1 - v.y) / 2) * size.height}px) translate(-50%, 0)`;
     });
+    const m = picked === null ? undefined : models[picked];
+    if (!m) return;
+    v.set(...m.pos);
+    o.localToWorld(v).project(s.camera);
+    const gap = ((radius(m.billions, top) * o.scale.x) / s.viewport.height) * size.height + 18; // clear of the sphere
+    placeCard(card.current, ((v.x + 1) / 2) * size.width, ((1 - v.y) / 2) * size.height, Math.max(gap, 92), size); // and of its label
   });
   return (
     <group ref={g}>
       {models.map((m, i) => (
-        <Body key={m.name} r={radius(m.billions, top)} pos={m.pos} hot={i > 0} speed={i === 0 ? 0.08 : 0.25} />
+        <Body
+          key={m.name}
+          r={radius(m.billions, top)}
+          pos={m.pos}
+          hot={i > 0}
+          speed={i === 0 ? 0.08 : 0.25}
+          state={picked === null ? "rest" : picked === i ? "on" : "dim"}
+          onOver={(on) => onPick(on ? i : null)}
+          onTap={() => onPick(i)}
+        />
       ))}
       <Labels models={models} count={54} />
     </group>
@@ -100,19 +147,28 @@ function World({ models, tags }: { models: ScaleModel[]; tags: RefObject<HTMLDiv
 }
 
 /** The teacher and the three fine-tuned models, with volumes in proportion to their parameter counts. */
-export default function ModelScaleScene({ models, active }: { models: ScaleModel[]; active: boolean }) {
+export default function ModelScaleScene({ models, active, picked, onPick, card }: Props & { active: boolean }) {
   const tags = useRef<HTMLDivElement>(null);
   return (
     <>
-      <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 7], fov: 40 }} frameloop={active ? "always" : "never"} gl={{ alpha: true, antialias: true }}>
-        <World models={models} tags={tags} />
+      <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 7], fov: 40 }} frameloop={active ? "always" : "never"} gl={{ alpha: true, antialias: true }} onPointerMissed={() => onPick(null)}>
+        <World models={models} tags={tags} picked={picked} onPick={onPick} card={card} />
       </Canvas>
       <div ref={tags} className="pointer-events-none absolute inset-0 overflow-hidden text-center text-xs leading-tight text-on-band md:text-sm">
-        {models.map((m) => (
-          <span key={m.name} className="absolute left-0 top-0 whitespace-nowrap">
+        {models.map((m, i) => (
+          <button
+            key={m.name}
+            type="button"
+            aria-expanded={picked === i}
+            onFocus={() => onPick(i)}
+            onBlur={() => onPick(null)}
+            onClick={() => onPick(i)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && onPick(i)}
+            className="pointer-events-auto absolute left-0 top-0 min-h-11 whitespace-nowrap rounded px-1 leading-tight"
+          >
             <span className="font-medium">{m.name}</span>
             <span className="block text-on-band-muted">{m.note}</span>
-          </span>
+          </button>
         ))}
       </div>
     </>

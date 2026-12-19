@@ -513,3 +513,11 @@ html.lenis body {
   position: absolute;
   inset: -11px 0;
 }
+
+/* Models page: the facts card beside a model */
+.model-card {
+  transition: opacity 160ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+  }
+}

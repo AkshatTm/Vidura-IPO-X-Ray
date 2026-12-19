@@ -1,6 +1,6 @@
 # Project history
 
-FinSight was the course project for CSE472 (Deep Learning for NLP), built between 30 Sep and 3 Nov 2026
+FinSight was the course project for Deep Learning for Natural Language Processing, built between 30 Sep and 3 Nov 2026
 by Akshat Tomar with AI coding agents (Claude Code throughout; Gemini 4 Argon as a second agent in
 Phase 4). Each phase had its own planning documents. They are kept on GitHub exactly as written, with a
 "historical record" banner, so plans that changed or were cut can still be read.

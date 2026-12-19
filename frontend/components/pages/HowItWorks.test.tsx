@@ -1,10 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { BUILD, BUILD_STATS, HOW } from "@/lib/content/build";
+import { ABOUT, BUILD, BUILD_STATS, HOW, MODELS } from "@/lib/content/build";
+import { ModelScale } from "@/components/story/ModelScale";
 import { About } from "./About";
 import { Build } from "./Build";
 import { HowItWorks } from "./HowItWorks";
+import { MissingPage } from "./MissingPage";
 
 vi.mock("next/link", () => ({ default: ({ children, href }: { children: React.ReactNode; href: string }) => <a href={href}>{children}</a> }));
 
@@ -33,6 +35,26 @@ describe("story pages without WebGL or motion", () => {
     for (const j of BUILD_STATS.compute.jobs) expect(screen.getAllByText(j.label).length).toBeGreaterThan(0);
     expect(screen.getByText(BUILD.agents.b[0])).toBeInTheDocument();
     expect(screen.getByText(/have not tested Vidura against hosted frontier models/)).toBeInTheDocument();
+  });
+
+  it("Models shows how a model was trained when it is picked", () => {
+    wrap(<ModelScale />);
+    for (const [name, i] of [["Gemma 31B", 0], ["Risk classifier", 2], ["Extractor", 3]] as const) {
+      fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${name}`) }));
+      for (const [, value] of MODELS.facts[i].rows) expect(screen.getByText(value)).toBeInTheDocument();
+    }
+  });
+
+  it("the 404 page says what is missing and links back into the app", () => {
+    wrap(<MissingPage />);
+    expect(screen.getByRole("heading", { level: 1, name: "Page 404 is missing" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Browse IPOs" })).toHaveAttribute("href", "/ipos");
+  });
+
+  it("About tells where the name comes from", () => {
+    wrap(<About />);
+    expect(screen.getByRole("region", { name: ABOUT.name.h })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: ABOUT.name.label })).toBeInTheDocument();
   });
 
   it("About lists contact links and the known limits", () => {

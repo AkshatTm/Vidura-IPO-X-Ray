@@ -6,20 +6,18 @@ import { DemoMode } from "@/components/demo/DemoMode";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { StaticNotice } from "@/components/ui/StaticNotice";
 import { ToastHost } from "@/components/ui/ToastHost";
+import { isInkPage } from "@/lib/inkPages";
 import { useT } from "@/lib/useT";
 import { ColdStartBanner } from "./ColdStartBanner";
 import { Footer } from "./Footer";
 import { NavBar } from "./NavBar";
-
-/** Pages with full-width bands; they bring their own gutters. */
-const FULL_BLEED = new Set(["/", "/how-it-works", "/build", "/lab", "/about"]);
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useT();
   // The workspace (/ipos/<id>) uses the full width for three panes.
   const path = usePathname();
   const wide = /^\/ipos\/[^/]+/.test(path);
-  const bleed = FULL_BLEED.has(path);
+  const bleed = isInkPage(path); // full-width bands bring their own gutters
   return (
     <>
       <a

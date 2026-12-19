@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
 import type { StringKey } from "@/lib/copy";
+import { isInkPage } from "@/lib/inkPages";
 import { useT } from "@/lib/useT";
 import { AuthMenu } from "./AuthMenu";
 import { HealthDot } from "./HealthDot";
@@ -49,12 +50,9 @@ function Wordmark({ onInk }: { onInk: boolean }) {
   );
 }
 
-/** Pages that open on an ink section. All but the home page have more of them further down. */
-const INK_PAGES = new Set(["/", "/how-it-works", "/build", "/lab", "/about"]);
-
 /** True while an ink section is under the bar. On the home page only the hero counts. */
 function useOverInk(path: string): boolean {
-  const ink = INK_PAGES.has(path);
+  const ink = isInkPage(path);
   const [over, setOver] = useState(true);
   useEffect(() => {
     if (!ink) return;

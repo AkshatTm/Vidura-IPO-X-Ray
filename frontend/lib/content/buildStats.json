@@ -99,6 +99,32 @@
     "largeGold": 0.875,
     "tfidf": 0.8622
   },
+  "other": {
+    "recall1": {
+      "bm25": 0.304,
+      "dense": 0.268,
+      "hybrid": 0.339,
+      "hybrid+rerank": 0.464
+    },
+    "guard": {
+      "n": 18,
+      "train": 84,
+      "keyword": {
+        "blocked": 9,
+        "advice": 9,
+        "falseBlocks": 0,
+        "facts": 9
+      },
+      "muril": {
+        "blocked": 9,
+        "advice": 9,
+        "falseBlocks": 4,
+        "facts": 9
+      }
+    },
+    "noveltyRated": 60,
+    "bilstmParams": 949832
+  },
   "student": {
     "train": 10310,
     "dev": 527,
