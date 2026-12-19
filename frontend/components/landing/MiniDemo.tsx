@@ -9,7 +9,7 @@ import { FIELD_CONTENT, pick } from "@/lib/content/fields";
 import { scalarText, fieldById, resolveField } from "@/lib/xray";
 import type { Highlight } from "@/lib/store";
 import { useT } from "@/lib/useT";
-import { Section } from "./Sections";
+import { Section } from "./Section";
 
 const DEMO_IPO = "ather-energy-2025";
 const ROWS = ["fresh_issue_size", "offer_price", "total_issue_size", "face_value"];

@@ -19,7 +19,7 @@ export function About() {
   const { t } = useT();
   return (
     <div className="py-12 md:py-16">
-      <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-[2.5rem]">{t("about.title")}</h1>
+      <h1 className="page-title">{t("about.title")}</h1>
       <div className="mt-8">
         <Block h={t("about.who.h")}>
           <p>{t("about.who.b")}</p>

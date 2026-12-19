@@ -24,23 +24,26 @@ const BAND_TOKENS = {
   "--rule": "rgba(255, 255, 255, 0.08)",
 } as CSSProperties;
 
-/** A page with a saffron read-line across it: the product in one glyph. */
-function Logomark() {
+/** The Vidura logo. The ivory version shows on ink (the hero band and dark theme), the ink version on paper. */
+function Wordmark({ onInk }: { onInk: boolean }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden focusable="false" className="shrink-0">
-      <path d="M5 2.75h8.2L17.25 6.8V19.25H5z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M13 2.75V7h4.25" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M7.75 10.5h6.5M7.75 16h4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.45" />
-      <path d="M2.5 13.25h17" stroke="var(--stamp)" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function Wordmark() {
-  return (
-    <Link href="/" className="flex h-14 items-center gap-2 text-lg font-semibold tracking-[-0.02em] text-text">
-      <Logomark />
-      Vidura
+    <Link href="/" aria-label="Vidura, home" className="group flex h-16 items-center">
+      {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
+      <img
+        src="/logos/vidura-logo.svg"
+        alt=""
+        width={116}
+        height={34}
+        className={`h-[34px] w-auto transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-px ${onInk ? "hidden" : "block dark:hidden"}`}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
+      <img
+        src="/logos/vidura-logo-dark.svg"
+        alt=""
+        width={116}
+        height={34}
+        className={`h-[34px] w-auto transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-px ${onInk ? "block" : "hidden dark:block"}`}
+      />
     </Link>
   );
 }
@@ -83,10 +86,10 @@ export function NavBar() {
       key={l.href}
       href={l.href}
       aria-current={active(l.href) ? "page" : undefined}
-      className={`relative flex h-11 items-center px-3 text-sm transition-colors duration-150 ${
-        active(l.href)
-          ? "font-medium text-text after:absolute after:inset-x-3 after:bottom-[9px] after:h-[2px] after:rounded-full after:bg-stamp"
-          : "text-muted hover:text-text"
+      className={`group/l relative flex h-11 items-center px-3.5 text-[0.95rem] transition-colors duration-200 ${
+        active(l.href) ? "font-medium text-text" : "text-muted hover:text-text"
+      } after:absolute after:inset-x-3.5 after:bottom-[9px] after:h-[2px] after:origin-left after:rounded-full after:bg-stamp after:transition-transform after:duration-500 after:ease-[var(--ease-out)] ${
+        active(l.href) ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
       }`}
     >
       {t(l.key)}
@@ -95,8 +98,8 @@ export function NavBar() {
   const cta = path !== "/upload" && (
     <Link
       href="/upload"
-      className={`inline-flex h-10 items-center rounded-[8px] px-4 text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.97] ${
-        band ? "bg-white/10 text-on-band ring-1 ring-white/15 hover:bg-white/16" : "bg-text text-bg hover:opacity-90"
+      className={`inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold transition-[background-color,transform,box-shadow] duration-300 ease-[var(--ease-out)] hover:-translate-y-px active:scale-[0.97] ${
+        band ? "bg-stamp text-on-accent hover:bg-[var(--stamp-hover)]" : "bg-text text-bg hover:bg-stamp hover:text-on-accent"
       }`}
     >
       {t("nav.analyse")}
@@ -113,7 +116,7 @@ export function NavBar() {
       <div className="mx-auto w-full max-w-[1200px] md:px-8">
         <nav aria-label="Main" className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-6">
-            <Wordmark />
+            <Wordmark onInk={band} />
             <div className="hidden items-center md:flex">{LINKS.map(link)}</div>
           </div>
           <div className="flex items-center gap-1">
