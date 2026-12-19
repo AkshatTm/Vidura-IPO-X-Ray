@@ -18,7 +18,7 @@ export function NewToIpos() {
     <Section id="new" heading={t("land.new.h")}>
       <dl>
         {items.map((i) => (
-          <Reveal key={i.h} className="group relative border-t border-rule py-8 first:border-t-0 first:pt-0">
+          <Reveal key={i.h} className="group relative border-t border-rule py-8 first:border-t-0 first:pt-0 hover:z-20 focus-within:z-20">
             <dt className="text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] transition-colors duration-300 group-hover:text-accent-ink">
               {t(i.h)}
             </dt>
