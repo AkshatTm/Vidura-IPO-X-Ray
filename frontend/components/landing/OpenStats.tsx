@@ -8,7 +8,7 @@ import { risksExplained } from "@/lib/labB";
 import { detectionPct, robustPct } from "@/lib/labStats";
 import { SAMPLE_REPORT_DOC_ID } from "@/lib/showcase";
 import { useT } from "@/lib/useT";
-import { Section } from "./Sections";
+import { Section } from "./Section";
 
 const REPO = "https://github.com/AkshatTm/Vidura-IPO-X-Ray";
 

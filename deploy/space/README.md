@@ -6,7 +6,7 @@ colorTo: red
 sdk: docker
 app_port: 7860
 pinned: false
-license: mit
+license: agpl-3.0
 short_description: IPO X-Ray API (CPU demo, recorded answers plus a small local LLM)
 ---
 

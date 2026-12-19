@@ -36,7 +36,7 @@ Names only; `.env.example` lists them. No secret ever goes in the frontend.
 
 | Folder | Holds |
 | --- | --- |
-| `app/` | Routes: `/`, `/ipos/[id]`, `/lab`, `/upload`, `/reports/[doc_id]`, `/me/uploads`, `/about`, `/how-it-works` |
+| `app/` | Routes: `/`, `/ipos/[id]`, `/lab`, `/upload`, `/reports/[doc_id]`, `/me/uploads`, `/about`, `/how-it-works`, `/build` |
 | `components/` | One folder per screen (`workspace`, `facts`, `chat`, `reports`, `upload`, …) plus shared `ui` and `shell` |
 | `lib/` | Pure logic with unit tests next to it (`report.ts` + `report.test.ts`), the API client and hooks (`lib/api`), and user-facing copy (`lib/content`) |
 | `mocks/` | MSW handlers and fixtures; `report.ts` holds **synthetic** report data until it is regenerated from the fixture pack |

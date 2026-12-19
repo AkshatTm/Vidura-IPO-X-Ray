@@ -12,7 +12,8 @@ Jio Platforms RHP (591 pages) analysed on 3 Nov 2026.
 | Facts, pages and Ask | `/ipos/<id or doc_id>` | Facts with page citations, the PDF pages and the chat |
 | My uploads | `/me/uploads` | Every document you analysed on this machine |
 | How it works | `/how-it-works` | The pipeline in plain English |
-| Model Lab | `/lab` | The evaluation numbers behind each model |
+| How I built it | `/build` | How the three models were trained and what it cost |
+| Models | `/lab` | The three fine-tuned models and the evaluation numbers |
 | About | `/about` | Who made it, data, limits, licences |
 
 ## Home
@@ -115,7 +116,7 @@ instead. The glossary drawer explains terms such as RHP, OFS and price band ([Gl
 
 Every document analysed on this machine, with its status, so you can reopen, re-analyse or delete it.
 
-## Model Lab
+## Models
 
 The evaluation numbers behind the product, read from `eval_results/` through `/api/lab/*`: the
 extractor ladder, field accuracy, the number verifier, weak labels, retrieval, the Phase 2 models and

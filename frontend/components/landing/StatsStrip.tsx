@@ -35,13 +35,13 @@ export function StatsStrip() {
     });
   }
   tiles.push({
-    value: `${Math.round(SCORECARD.factsNvm * 100)}%`,
+    value: `${(SCORECARD.factsNvm * 100).toFixed(1)}%`,
     label: t("land.stat.facts"),
     viz: <MiniMeter value={SCORECARD.factsNvm * 100} label={t("land.stat.facts")} />,
     note: t("land.stat.facts.note"),
   });
   tiles.push({
-    value: `${Math.round(SCORECARD.redflagStatus * 100)}%`,
+    value: `${(SCORECARD.redflagStatus * 100).toFixed(1)}%`,
     label: t("land.stat.flags"),
     viz: <MiniMeter value={SCORECARD.redflagStatus * 100} label={t("land.stat.flags")} tone="var(--chart-2)" />,
     note: t("land.stat.flags.note"),

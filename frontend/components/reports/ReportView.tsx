@@ -4,11 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorBlock } from "@/components/ui/ErrorBlock";
+import { OriginalPdf } from "@/components/ui/OriginalPdf";
 import { apiGet, STATIC, type Schemas } from "@/lib/api/client";
 import { formatDate } from "@/lib/format";
 import { tabForHash, TABS, type ReportOverview, type Tab } from "@/lib/report";
 import { useT } from "@/lib/useT";
-import { CompareTab } from "./CompareTab";
 import { DocTypeBadge } from "./DocTypeBadge";
 import { FinancialsTab } from "./FinancialsTab";
 import { OverviewTab } from "./OverviewTab";
@@ -56,9 +56,9 @@ export function ReportView({ doc, workspaceReady = false }: { doc: Schemas["DocR
 
   return (
     <div className="mx-auto max-w-[1120px] pb-10 pt-6">
-      <header className="sticky top-14 z-20 -mx-4 border-b border-rule bg-bg px-4 pb-0 pt-2">
+      <header>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold leading-tight tracking-tight">{doc.company ?? t("proc.yourDoc")}</h1>
+          <h1 className="page-title">{doc.company ?? t("proc.yourDoc")}</h1>
           {doc.doc_type && <DocTypeBadge type={doc.doc_type} />}
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
@@ -67,6 +67,7 @@ export function ReportView({ doc, workspaceReady = false }: { doc: Schemas["DocR
           <button type="button" onClick={() => void share()} className="text-accent-ink underline underline-offset-4">
             {copied ? t("rep.copied") : t("rep.share")}
           </button>
+          <OriginalPdf id={doc.doc_id} />
           {workspaceReady && !STATIC && (
             <Link href={`/ipos/${doc.doc_id}`} className="text-accent-ink underline underline-offset-4">
               {t("rep.workspace")}
@@ -78,7 +79,8 @@ export function ReportView({ doc, workspaceReady = false }: { doc: Schemas["DocR
             </Link>
           )}
         </div>
-        <nav role="tablist" aria-label={doc.company ?? "report"} className="mt-3 flex gap-1 overflow-x-auto">
+      </header>
+      <nav role="tablist" aria-label={doc.company ?? "report"} className="sticky top-16 z-20 -mx-5 mt-4 flex gap-1 overflow-x-auto border-b border-rule bg-bg px-5 md:-mx-10 md:px-10">
           {TABS.map((id) => (
             <button
               key={id}
@@ -86,27 +88,32 @@ export function ReportView({ doc, workspaceReady = false }: { doc: Schemas["DocR
               role="tab"
               id={`tab-${id}`}
               aria-selected={tab === id}
-              aria-controls={`panel-${id}`}
+              aria-controls="report-panel"
               onClick={() => {
                 setTab(id);
                 setFocus(null);
+                // A new tab starts at its top (just under the sticky bars), not where the old one was scrolled to.
+                requestAnimationFrame(() => {
+                  const panel = document.getElementById("report-panel");
+                  if (!panel) return;
+                  const y = panel.getBoundingClientRect().top + window.scrollY - 140;
+                  if (window.scrollY > y) window.scrollTo({ top: y, behavior: "instant" });
+                });
               }}
               className={`whitespace-nowrap border-b-2 px-3 py-2 text-sm ${tab === id ? "border-stamp font-semibold" : "border-transparent text-muted hover:text-text"}`}
             >
               {t(`tab.${id}`)}
             </button>
           ))}
-        </nav>
-      </header>
+      </nav>
       {doc.doc_type === "drhp" && <p className="mt-4 max-w-2xl rounded-[8px] border border-rule bg-surface-2 p-3 text-sm">{t("proc.drhp")}</p>}
 
-      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="mt-6">
+      <div role="tabpanel" id="report-panel" data-tab={tab} aria-labelledby={`tab-${tab}`} className="mt-6">
         {report.isError && <ErrorBlock error={report.error} onRetry={() => void report.refetch()} />}
         {tab === "overview" && report.data && <OverviewTab docId={doc.doc_id} report={report.data} onGo={go} />}
         {tab === "financials" && report.data && <FinancialsTab report={report.data} />}
         {tab === "redflags" && <RedFlagsTab docId={doc.doc_id} />}
         {tab === "risks" && <RisksTab docId={doc.doc_id} focus={focus} />}
-        {tab === "compare" && <CompareTab docId={doc.doc_id} />}
       </div>
     </div>
   );

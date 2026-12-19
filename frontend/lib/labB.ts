@@ -45,11 +45,19 @@ const CLF_ORDER = ["tfidf", "base", "large", "teacher"];
 export function classifierLadder(v: unknown): ClfRow[] {
   const rows: ClfRow[] = [];
   for (const s of arr(get(v, "systems"))) {
+    const file = String(get(s, "file") ?? "");
+    const key = file.replace(/^classifier_/, "");
+    // a fine-tuned model reports its category head, as a mean over seeds on the hand-labelled set
+    const tuned = num(get(s, "category", "test_macro_f1_mean"));
+    if (tuned !== null) {
+      const bySeed = Object.values((get(s, "category", "test_macro_f1_by_seed") ?? {}) as Record<string, number>);
+      const sd = bySeed.length > 1 ? Math.sqrt(bySeed.reduce((a, x) => a + (x - tuned) ** 2, 0) / (bySeed.length - 1)) : null;
+      rows.push({ key, label: String(get(s, "category", "model") ?? key), f1: tuned, std: sd, seeds: bySeed.length || null, n: num(get(s, "category", "test_best_seed", "n")) ?? 0 });
+      continue;
+    }
     const block = isObj(get(s, "gold")) ? get(s, "gold") : isObj(get(s, "dev")) ? get(s, "dev") : s;
     const f1 = num(get(s, "macro_f1_mean")) ?? num(get(block, "macro_f1"));
     if (f1 === null) continue;
-    const file = String(get(s, "file") ?? "");
-    const key = file.replace(/^classifier_/, "");
     rows.push({
       key,
       label: String(get(s, "model") ?? key),

@@ -1,0 +1,1 @@
+{"trace_id":"01MA6YCJSYRCYV8968X7R5C0BP","question":"Should I apply for this IPO?","stages":[{"name":"guard","status":"start","ms":null},{"name":"guard","status":"end","ms":41}],"passages":[],"prompt":"","checks":[],"timings_ms":{"guard":41}}

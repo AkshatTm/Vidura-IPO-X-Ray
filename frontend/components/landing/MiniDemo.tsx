@@ -9,7 +9,7 @@ import { FIELD_CONTENT, pick } from "@/lib/content/fields";
 import { scalarText, fieldById, resolveField } from "@/lib/xray";
 import type { Highlight } from "@/lib/store";
 import { useT } from "@/lib/useT";
-import { Section } from "./Sections";
+import { Section } from "./Section";
 
 const DEMO_IPO = "ather-energy-2025";
 const ROWS = ["fresh_issue_size", "offer_price", "total_issue_size", "face_value"];
@@ -34,8 +34,8 @@ export function MiniDemo() {
           <ErrorBlock error={xray.error ?? ipo.error} onRetry={() => void (xray.refetch(), ipo.refetch())} />
         </div>
       ) : (
-        <div className="mt-8 grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <ul className="self-start rounded-[10px] border border-rule bg-surface">
+        <div className="mt-8 grid items-stretch gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <ul className="flex flex-col rounded-[10px] border border-rule bg-surface">
             {rows.length === 0
               ? ROWS.map((r) => <li key={r} className="skeleton m-3 h-12" aria-busy="true" />)
               : rows.map((f) => {
@@ -45,7 +45,7 @@ export function MiniDemo() {
                   const value = r.value ? (scalarText(f.field_id, r.value, "crore", t("facts.perShare")) ?? "") : "";
                   const active = h?.page === r.page && h?.doc === r.doc && h.ipoId === DEMO_IPO && h.bbox === r.bbox;
                   return (
-                    <li key={f.field_id} className="border-b border-rule last:border-b-0">
+                    <li key={f.field_id} className="flex flex-1 border-b border-rule last:border-b-0">
                       <button
                         type="button"
                         aria-pressed={active}
@@ -53,7 +53,7 @@ export function MiniDemo() {
                           setNonce(nonce + 1);
                           setH({ ipoId: DEMO_IPO, doc: r.doc, page: r.page, bbox: r.bbox, kind: "source", nonce: nonce + 1 });
                         }}
-                        className={`flex min-h-14 w-full items-center justify-between gap-3 px-4 py-2 text-left hover:bg-surface-2 ${active ? "bg-stamp/5" : ""}`}
+                        className={`flex min-h-14 w-full flex-1 items-center justify-between gap-3 px-4 py-2 text-left hover:bg-surface-2 ${active ? "bg-stamp/5" : ""}`}
                       >
                         <span className="text-sm text-muted">{label}</span>
                         <span className="font-medium">{value}</span>

@@ -1,5 +1,5 @@
-import { Notice } from "@/components/pages/Notice";
+import { MissingPage } from "@/components/pages/MissingPage";
 
 export default function NotFound() {
-  return <Notice kind="404" />;
+  return <MissingPage />;
 }

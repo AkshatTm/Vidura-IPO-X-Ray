@@ -29,6 +29,13 @@ describe("Phase 2 Lab readers", () => {
     expect(rows[1]).toMatchObject({ f1: 0.6, std: 0.02, seeds: 3 });
   });
 
+  it("reads a fine-tuned classifier as the mean over its seeds on the hand-labelled set", () => {
+    const category = { model: "microsoft/deberta-v3-base", test_macro_f1_mean: 0.9, test_macro_f1_by_seed: { "1": 0.88, "2": 0.9, "3": 0.92 }, test_best_seed: { n: 150 } };
+    const [row] = classifierLadder({ systems: [{ file: "classifier_base", category, seriousness: {} }] });
+    expect(row).toMatchObject({ key: "base", f1: 0.9, seeds: 3, n: 150 });
+    expect(row?.std).toBeCloseTo(0.02);
+  });
+
   it("never calls a relationship stronger than moderate, and 'no clear' when the range crosses 0", () => {
     expect(strength(-0.45, -0.6, -0.3)).toBe("moderate");
     expect(strength(0.9, 0.8, 0.95)).toBe("moderate");

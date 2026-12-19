@@ -35,4 +35,12 @@ export const STATIC_COPY = {
   "lib.draftNote": "Filed before the IPO opened. Terms can change in the final prospectus.",
   "lib.analysedOn": "Analysed {date}",
   "lib.openReport": "Open report",
+
+  // original offer document, shown from Google Drive
+  "pdf.open": "View the original PDF",
+  "pdf.open.rhp": "View the original RHP",
+  "pdf.open.prospectus": "View the original prospectus",
+  "pdf.title.rhp": "Original Red Herring Prospectus",
+  "pdf.title.prospectus": "Original final prospectus",
+  "pdf.drive": "Open in Google Drive",
 } as const;

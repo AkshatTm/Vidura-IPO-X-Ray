@@ -11,7 +11,7 @@ export const LANDING = {
   "land.cta": "X-ray an IPO",
   "land.sample": "See a sample report",
   "land.how": "How it works",
-  "land.free": "Free. Sign in with Google to upload. Runs on open-source models.",
+  "land.free": "Free to browse. Every report was made by open-source models.",
   "land.kicker": "IPO X-ray for Indian retail investors",
   "land.reel.alt": "Animation: Vidura reads the cover page of a made-up Red Herring Prospectus, zooms in on the total issue size, lifts out {value}, and shows it as a fact that matches page 1.",
   "land.reel.label": "Total issue size",
@@ -42,7 +42,7 @@ export const LANDING = {
   "land.bot.row2v": "\"₹800 crore\"",
   "land.bot.verdictHead": "Doesn't match.",
   "land.bot.verdict": "₹800 lakh is ₹8 crore. The document says ₹800 crore. That's 100 times more.",
-  "land.bot.caption": "Illustrative example. Vidura's own comparison with general chatbots is in the Model Lab.",
+  "land.bot.caption": "Illustrative example, not a recorded answer from a real chatbot.",
 
   // 5.5 how it works
   "land.steps.h": "How Vidura works",

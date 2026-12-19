@@ -3,11 +3,14 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { DemoMode } from "@/components/demo/DemoMode";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { StaticNotice } from "@/components/ui/StaticNotice";
 import { ToastHost } from "@/components/ui/ToastHost";
+import { isInkPage } from "@/lib/inkPages";
 import { useT } from "@/lib/useT";
 import { ColdStartBanner } from "./ColdStartBanner";
 import { Footer } from "./Footer";
+import { Loader } from "./Loader";
 import { NavBar } from "./NavBar";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -15,7 +18,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   // The workspace (/ipos/<id>) uses the full width for three panes.
   const path = usePathname();
   const wide = /^\/ipos\/[^/]+/.test(path);
-  const home = path === "/";
+  const bleed = isInkPage(path); // full-width bands bring their own gutters
   return (
     <>
       <a
@@ -24,9 +27,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {t("nav.skip")}
       </a>
+      <Loader />
+      <SmoothScroll />
       <NavBar />
       <ColdStartBanner />
-      <main id="main" className={home ? "w-full flex-1" : `mx-auto w-full flex-1 px-4 md:px-6 ${wide ? "max-w-[1760px]" : "max-w-[1120px]"}`}>
+      <main id="main" className={bleed ? "w-full flex-1" : `mx-auto w-full flex-1 px-5 pt-6 md:px-10 md:pt-12 ${wide ? "max-w-[1760px]" : "max-w-[1240px]"}`}>
         {children}
       </main>
       <Footer />

@@ -7,6 +7,7 @@ import { AskPane } from "@/components/chat/AskPane";
 import { FactsPane } from "@/components/facts/FactsPane";
 import { InspectorDrawer } from "@/components/inspector/InspectorDrawer";
 import { ShortcutsDialog } from "@/components/ui/ShortcutsDialog";
+import { OriginalPdf } from "@/components/ui/OriginalPdf";
 import { GlossaryDrawer } from "@/components/ui/GlossaryDrawer";
 import { ErrorBlock } from "@/components/ui/ErrorBlock";
 import { useChat } from "@/lib/chatStore";
@@ -80,6 +81,7 @@ function Header({ id }: { id: string }) {
         >
           {t("ws.inspect")}
         </button>
+        <OriginalPdf id={id} className={headBtn} />
         <UnitToggle />
       </div>
     </div>
