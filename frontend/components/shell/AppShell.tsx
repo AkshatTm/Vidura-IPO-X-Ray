@@ -10,6 +10,7 @@ import { isInkPage } from "@/lib/inkPages";
 import { useT } from "@/lib/useT";
 import { ColdStartBanner } from "./ColdStartBanner";
 import { Footer } from "./Footer";
+import { Loader } from "./Loader";
 import { NavBar } from "./NavBar";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -26,6 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {t("nav.skip")}
       </a>
+      <Loader />
       <SmoothScroll />
       <NavBar />
       <ColdStartBanner />

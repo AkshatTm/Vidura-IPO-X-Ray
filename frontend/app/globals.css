@@ -521,3 +521,11 @@ html.lenis body {
     opacity: 0;
   }
 }
+
+/* Loading screen (components/shell/Loader.tsx) */
+@keyframes loader-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes loader-mark { 0% { opacity: 0; transform: translateY(10px) scale(0.94); } 40% { opacity: 1; transform: none; } 100% { opacity: 1; transform: none; } }
+.loader-bar { animation: loader-bar 1.5s var(--ease-out) forwards; }
+.loader-mark { animation: loader-mark 0.9s var(--ease-out) both; }
+html.is-loading { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .loader-bar, .loader-mark { animation: none; } }
