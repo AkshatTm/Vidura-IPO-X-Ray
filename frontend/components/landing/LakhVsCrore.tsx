@@ -51,7 +51,7 @@ export function LakhVsCrore() {
       </dl>
       <span
         data-stamp
-        className="pointer-events-none absolute right-3 -top-4 rotate-[-4deg] rounded-md border-2 border-[var(--bad)] bg-surface px-3 py-1 text-sm font-semibold text-[var(--bad)] shadow-[var(--shadow-card)] md:-right-5"
+        className="pointer-events-none absolute right-0 -top-4 rotate-[-4deg] rounded-md border-2 border-[var(--bad)] bg-surface px-3 py-1 text-sm font-semibold text-[var(--bad)] shadow-[var(--shadow-card)] md:-right-5"
       >
         {t("land.bot.verdictHead")}
       </span>
