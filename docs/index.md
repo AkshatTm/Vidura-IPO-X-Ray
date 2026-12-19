@@ -6,16 +6,18 @@ on an RTX 2050 laptop, [one run](https://github.com/AkshatTm/Vidura-IPO-X-Ray/bl
 
 - **key facts and financials**, every figure with the page it was read from;
 - **13 red-flag checks** on the numbers the document discloses;
-- a **risk level** (Low / Medium / High) with its reasons and a disclaimer;
+- a **risk level** (Low / Medium / High) with its points and a disclaimer;
 - **every risk factor in plain English**, most important first;
-- a **comparison** with the listed peers the document names;
 - a **chat** that answers from the document and marks each number ✅ verified, ⚠️ unverifiable or
   ❌ contradicted.
 
 Vidura explains what a document says. It never tells you to apply, buy, sell or avoid, and it does
 not predict prices. All models are open-weight and run locally; no paid LLM API is called.
 
-![A Vidura report: key facts with page numbers and the risk level card](screenshots/final/v2-report-overview.png)
+**See it without installing:** [live demo](https://vidura-ipo-xray.vercel.app) (41 documents, read-only) ·
+[models on Hugging Face](https://huggingface.co/AkshatTm/vidura-models) · [code on GitHub](https://github.com/AkshatTm/Vidura-IPO-X-Ray)
+
+![A Vidura report: key facts with page numbers and the risk level card](screenshots/final/v3-report-overview.webp)
 
 ## Where to start
 
@@ -34,7 +36,8 @@ not predict prices. All models are open-weight and run locally; no paid LLM API 
 ## Status
 
 Version **1.1** (pipeline version 4.2), English only. The project is finished: Phase 4 model training,
-the Platform Bench and cloud hosting were cut ([history](history.md)). Every number on this site comes
+the Platform Bench and cloud hosting of the models were cut ([history](history.md)); the public site shows
+finished results only. Every number on this site comes
 from a file in `eval_results/` and says whether it was re-measured for v1.1 or carried from an earlier
 run; the summary is
 [FINAL_SCORECARD.md](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/eval_results/final/FINAL_SCORECARD.md).

@@ -529,3 +529,13 @@ html.lenis body {
 .loader-mark { animation: loader-mark 0.9s var(--ease-out) both; }
 html.is-loading { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .loader-bar, .loader-mark { animation: none; } }
+
+/* Loading circle: vermilion arc on a rule-coloured ring. Still (but visible) under reduced motion. */
+.spinner {
+  border: 2px solid var(--rule);
+  border-top-color: var(--stamp);
+  border-radius: 9999px;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }

@@ -1,14 +1,20 @@
 # Pages and tabs
 
-The web app runs at <http://localhost:3000>. The screenshots are from v1.1 on the real API, with the
-Jio Platforms RHP (591 pages) analysed on 3 Nov 2026.
+The web app runs at <http://localhost:3000> on your machine, and as a read-only showcase at
+[vidura-ipo-xray.vercel.app](https://vidura-ipo-xray.vercel.app). The screenshots are from the showcase, with the Jio Platforms
+prospectus (596 pages) analysed on 3 Nov 2026.
+
+!!! note "What the live demo leaves out"
+    The showcase has no server behind it, so uploading, typed questions, **Re-analyse** and **Delete** work
+    only on your own machine. The demo adds **View the original PDF**, which opens the offer document from
+    Google Drive. Draft documents are labelled **Draft**.
 
 | Page | Address | What it is for |
 | --- | --- | --- |
 | Home | `/` | What Vidura does, with a short animation of one fact being read off a made-up prospectus page |
-| IPOs (library) | `/ipos` | The 10 showcase IPOs from 2025 |
+| IPOs (library) | `/ipos` | The 10 showcase IPOs from 2025; on the live demo also 31 full reports |
 | Analyse a document | `/upload` | Upload your own offer document |
-| Report | `/reports/<doc_id>` | Overview, Financials, Red flags, Risks, Compare |
+| Report | `/reports/<doc_id>` | Overview, Financials, Red flags, Risks |
 | Facts, pages and Ask | `/ipos/<id or doc_id>` | Facts with page citations, the PDF pages and the chat |
 | My uploads | `/me/uploads` | Every document you analysed on this machine |
 | How it works | `/how-it-works` | The pipeline in plain English |
@@ -18,24 +24,27 @@ Jio Platforms RHP (591 pages) analysed on 3 Nov 2026.
 
 ## Home
 
-![Home page](../screenshots/final/v2-landing.png)
+![Home page](../screenshots/final/v3-landing.webp)
 
-**X-ray an IPO** goes to the upload page; **See a sample report** opens a showcase report. The line
-"Sign in with Google to upload" on the home page describes the hosted design; on your own machine
-there is no sign-in and every upload belongs to one local user.
+**X-ray an IPO** goes to the upload page; **See a sample report** opens a showcase report. There is no
+sign-in anywhere: on your own machine every upload belongs to one local user.
+
+While the page loads, the site measures how fast your device draws 3D. Weak devices, and browsers set to
+reduce motion, get still images instead of the 3D scenes; the content is the same.
 
 ## IPOs (library)
 
-![IPO library](../screenshots/final/v2-library.png)
+![IPO library](../screenshots/final/v3-library.webp)
 
 Ten recent mainboard IPOs (Ather Energy, Groww, HDB Financial Services, Hexaware Technologies,
 Lenskart, LG Electronics India, Meesho, PhysicsWallah, Tata Capital, Urban Company), each with its RHP
 and final prospectus. The chart splits each issue into the fresh issue (money for the company) and the
-offer for sale (money for selling shareholders). Pick one to open its facts, pages and chat.
+offer for sale (money for selling shareholders). Bar length follows the square root of
+the size so small IPOs stay visible. Pick one to open its facts, pages and chat. The live demo lists 31 more documents, which open as full reports.
 
 ## Upload
 
-![Upload page](../screenshots/final/v2-upload.png)
+![Upload page](../screenshots/final/v3-upload.webp)
 
 See [Your first upload](../getting-started/first-upload.md).
 
@@ -47,14 +56,15 @@ the analysis date, **Share** (copies the link), **Facts, pages and Ask**, and th
 
 ### Overview
 
-![Overview tab](../screenshots/final/v2-report-overview.png)
+![Overview tab](../screenshots/final/v3-report-overview.webp)
 
 - **Key facts**: document, length, latest-year revenue, profit after tax, net worth and borrowings,
   each with its page. When the offer amounts are printed, "The offer in one line" says how much goes to
   the company and how much to selling shareholders.
 - **Promoter holding** before and after the offer ("Not known until the price is set" in an RHP).
-- **Risk level card**: Low / Medium / High on a gauge, the points behind it ("5 of 18 possible risk
-  points"), **Why** (each reason with its points) and the disclaimer. See
+- **Risk level card**: Low / Medium / High on a gauge, the points behind it ("5 of 22 possible risk
+  points"), the disclaimer and **How the risk level works**. The checks that gave the points are on the Red
+  flags and Risks tabs. See
   [Reading the results](reading-results.md#risk-level).
 - **What the company says its strengths are**, in the company's words, marked as not checked.
 - **The biggest risks** and **Red flags at a glance** (decided, not available, pending), each linking to
@@ -62,17 +72,17 @@ the analysis date, **Share** (copies the link), **Facts, pages and Ask**, and th
 
 ### Financials
 
-![Financials tab](../screenshots/final/v2-report-financials.png)
+![Financials tab](../screenshots/final/v3-report-financials.webp)
 
 Three fiscal years plus the stub period as printed in the document, with a unit switch (₹ crore,
 million, lakh or full rupees): revenue, profit after tax and margin chart; EPS, NAV per share, PAT
 margin, debt to equity and return on net worth under **Key ratios**, each with the page and, for
-computed ratios, the formula. When a document has no "Summary of the Offer Document" (Jio's RHP has
+computed ratios, the formula. When a document has no "Summary of the Offer Document" (Jio's has
 none), the tab says so and the figures come from the financial chapters instead (C-ADR-27).
 
 ### Red flags
 
-![Red flags tab](../screenshots/final/v2-report-redflags.png)
+![Red flags tab](../screenshots/final/v3-report-redflags.webp)
 
 - **Serious findings**: events such as a regulator order, a going-concern doubt or a qualified audit,
   with the page. Each says whom it is about. One about the company sets the risk level to High; one
@@ -85,25 +95,24 @@ none), the tab says so and the figures come from the financial chapters instead 
 
 ### Risks
 
-![Risks tab](../screenshots/final/v2-report-risks.png)
+![Risks tab](../screenshots/final/v3-report-risks.webp)
 
-Every risk factor of the document ("The company lists 62 risks"), sorted **Most important first**,
+Every risk factor of the document ("The company lists 64 risks"), sorted **Most important first**,
 **Order in document** or **By category**, with a search box and **Show only unusual risks**. Charts show
 risks by category and by seriousness. Each card has the category, the seriousness, an
 "Unusual: in x% of past IPOs" or "Common" badge where it applies, the document's own wording and a
 plain-English version. The first 15 risks are rewritten automatically; **Explain in plain English**
-rewrites any other one, one at a time (12.3 s on average per risk in a CPU-only test of 60 risks, [model card](../model_cards/risk_simplifier.md#evaluation)). The number rewritten automatically is `simplify.auto_top_n` (15).
+rewrites any other one, one at a time, on your own machine (12.3 s on average per risk in a CPU-only test of 60 risks, [model card](../model_cards/risk_simplifier.md#evaluation)). The number rewritten automatically is `simplify.auto_top_n` (15).
 
-### Compare
+### Peers and past IPOs
 
-![Compare tab](../screenshots/final/v2-report-compare.png)
-
-The listed peers that the document's "Basis for Offer Price" chapter names, with P/E, EPS, return on
-net worth and book value per share, and a P/E chart. The issuer row is named after the company. A blank
-cell means the document does not print that value. The comparison with past IPOs appears only for
-metrics with enough past values ([Compare reference](../reference/compare.md)).
+The Compare tab was removed from the web app. The pipeline still reads the listed peers from the "Basis for
+Offer Price" chapter; they feed the *price versus listed peers* check and stay available from the API
+([API guide](../reference/api-guide.md), [Compare reference](../reference/compare.md)).
 
 ## Facts, pages and Ask
+
+![Facts, document pages and Ask](../screenshots/final/v3-ask.webp)
 
 The workspace has three panes: the **facts** (the X-Ray fact sheet, each value with ✅ / ⚠️ and its
 page), the **document** (page images; clicking a fact or a page chip jumps to the page and highlights

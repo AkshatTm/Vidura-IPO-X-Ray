@@ -5,7 +5,8 @@ has a card in the Hugging Face model-card format: metadata, intended use, traini
 hyper-parameters, metrics with intervals or seeds, variants not adopted, limitations and ethical
 considerations. Numbers in the generated blocks come from `eval_results/` (`uv run poe docs-gen`).
 
-How the labels were made and what the training cost in Colab compute units: [How it was built](../how-it-was-built.md).
+The student and the risk classifier can be downloaded from [AkshatTm/vidura-models](https://huggingface.co/AkshatTm/vidura-models)
+(non-commercial). How the labels were made and what the training cost in Colab compute units: [How it was built](../how-it-was-built.md).
 
 ## In the product (v1.1)
 

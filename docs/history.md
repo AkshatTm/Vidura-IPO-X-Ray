@@ -99,6 +99,14 @@ checked by one reviewer only, and speech input needed its own dependency group (
 **Rules for the session:** [final/RULES.md](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/docs/final/RULES.md),
 [final/CONTRACT.md](https://github.com/AkshatTm/Vidura-IPO-X-Ray/blob/main/docs/final/CONTRACT.md).
 
+## After v1.1: the public showcase
+
+The web app was redesigned ("Ink & Vermilion", with 3D scenes) and put online at
+[vidura-ipo-xray.vercel.app](https://vidura-ipo-xray.vercel.app) as a static site: 31 more offer documents were analysed on
+the laptop and exported with the 10 showcase IPOs. One, InCred Holdings, did not finish and is not
+published. The student and the risk classifier were published at
+[AkshatTm/vidura-models](https://huggingface.co/AkshatTm/vidura-models), and the code licence changed to AGPL-3.0.
+
 ## Records kept from every phase
 
 - [Decisions](adr/index.md): 55 ADRs, 16 B-ADRs, 28 C-ADRs.

@@ -38,8 +38,10 @@ export const STATIC_COPY = {
 
   // original offer document, shown from Google Drive
   "pdf.open": "View the original PDF",
+  "pdf.open.draft": "View the original draft",
   "pdf.open.rhp": "View the original RHP",
   "pdf.open.prospectus": "View the original prospectus",
+  "pdf.title.draft": "Original draft prospectus",
   "pdf.title.rhp": "Original Red Herring Prospectus",
   "pdf.title.prospectus": "Original final prospectus",
   "pdf.drive": "Open in Google Drive",

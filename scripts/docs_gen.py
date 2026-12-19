@@ -195,7 +195,7 @@ def compare_page() -> str:
     lines = [
         HEADER.format(source="configs/compare.yaml"),
         "# Compare: past-IPO reference\n\n",
-        'The Compare tab places four numbers among past IPOs ("Higher than p% of past IPOs"). '
+        'The compare stage places four numbers among past IPOs ("Higher than p% of past IPOs"). '
         "This is a fact about the distribution, not a judgement.\n\n",
         _provisional_note(cfg, "reference values"),
         "| Percentile | " + " | ".join(f"`{m}`" for m in metrics) + " |\n",

@@ -2,6 +2,7 @@
 
 import { X } from "@phosphor-icons/react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useT } from "@/lib/useT";
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
   widthClass?: string;
 }
 
-/** Right-side drawer: Esc closes, focus moves in and returns to the opener (spec 2.5: 220 ms in). */
+/** Right-side drawer, rendered into <body> so an animated or sticky parent cannot clip it. Esc closes, focus moves in and returns to the opener (spec 2.5: 220 ms in). */
 export function Drawer({ title, icon, onClose, children, widthClass = "sm:w-[440px]" }: Props) {
   const { t } = useT();
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -30,13 +31,14 @@ export function Drawer({ title, icon, onClose, children, widthClass = "sm:w-[440
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <>
       <div className="fixed inset-0 z-40 bg-black/20" onClick={onClose} aria-hidden />
       <aside
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        data-lenis-prevent
         className={`drawer-in fixed inset-y-0 right-0 z-50 flex w-full flex-col overflow-y-auto border-l border-rule bg-surface p-5 shadow-[var(--shadow-float)] ${widthClass}`}
       >
         <div className="flex items-start justify-between gap-3">
@@ -50,6 +52,7 @@ export function Drawer({ title, icon, onClose, children, widthClass = "sm:w-[440
         </div>
         {children}
       </aside>
-    </>
+    </>,
+    document.body,
   );
 }

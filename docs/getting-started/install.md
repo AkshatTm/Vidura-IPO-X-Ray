@@ -38,13 +38,13 @@ Weights are not in git (`models/` is ignored). The app needs:
 
 | What | Where it must be | How to get it |
 | --- | --- | --- |
-| Plain-English student, Qwen3-4B LoRA as GGUF Q4_K_M (2.5 GB) | `models/student/simplifier-q4_k_m.gguf` | `hf download AkshatTm/finsight-gpu-jobs student/out/simplifier-q4_k_m.gguf --repo-type dataset --local-dir models/_dl`, then move the file to `models/student/` |
+| Plain-English student, Qwen3-4B LoRA as GGUF Q4_K_M (2.5 GB) | `models/student/simplifier-q4_k_m.gguf` | `hf download AkshatTm/vidura-models student/simplifier-q4_k_m.gguf --local-dir models` |
 | Ollama model `finsight-student:q4` | Ollama's store | created from the GGUF on first start by `uv run python scripts/run_app.py --no-frontend` (uses `deploy/ollama/Modelfile.student`) |
-| Risk classifier, ONNX fp32 | `models/risk_classifier/onnx/` (`model.onnx`, `tokenizer.json`, `labels.json`) | not on Hugging Face; copy from the owner's machine or rebuild ([model card](../model_cards/risk_classifier.md)) |
+| Risk classifier, ONNX fp32 | `models/risk_classifier/onnx/` (`model.onnx`, `tokenizer.json`, `labels.json`) | `hf download AkshatTm/vidura-models --include "risk_classifier/*" --local-dir models/_dl`, then move the three files from `models/_dl/risk_classifier/` to `models/risk_classifier/onnx/` ([model card](../model_cards/risk_classifier.md)) |
 | Risk bank (past risks for "unusual") | `data/processed/bank/` | not published; rebuilt by `scripts/build_risk_bank.py` from the corpus |
 | `BAAI/bge-m3`, `BAAI/bge-reranker-v2-m3` | Hugging Face cache | downloaded on first use when online |
 
-The download command for the student was checked with `--dry-run` (1 file, 2.5 GB). Without the
+Both downloads come from the public repo [AkshatTm/vidura-models](https://huggingface.co/AkshatTm/vidura-models); no account is needed. Without the
 classifier or the embeddings, the upload page asks whether to analyse without them and marks the
 report as incomplete ([Reading the results](../user-guide/reading-results.md#incomplete-reports)).
 

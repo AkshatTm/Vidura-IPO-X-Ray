@@ -1,6 +1,7 @@
 # Deploy plan: Vidura as a free, always-on showcase
 
-Status: **proposed** (nothing built or deployed yet). Deploying needs Akshat's explicit "go".
+Status: **done**. The site is live at <https://vidura-ipo-xray.vercel.app>. This page is the plan and work log as written
+at the time; how the showcase runs today is in [Run, back up, restore](operations/index.md#the-public-showcase).
 
 ## 1. Intent
 

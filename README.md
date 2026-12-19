@@ -10,16 +10,18 @@ Formerly FinSight.
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 ![Node 24](https://img.shields.io/badge/node-24-green.svg)
 ![open-weight models only](https://img.shields.io/badge/models-open--weight-success.svg)
+[![live demo](https://img.shields.io/badge/demo-live-e2591b.svg)](https://vidura-ipo-xray.vercel.app)
+[![models on Hugging Face](https://img.shields.io/badge/models-Hugging%20Face-ffd21e.svg)](https://huggingface.co/AkshatTm/vidura-models)
 
-**Vidura reads an Indian IPO offer document (RHP, DRHP or prospectus) on your own computer and gives back a report you can check: key facts with the page they came from, 13 red-flag checks, every risk factor rewritten in plain English, a risk level with its reasons, comparisons with listed peers, and a chat whose numbers are marked ✅ verified, ⚠️ unverifiable or ❌ contradicted against the document.** Every model is open-weight and runs locally; nothing is sent to a server.
+**Vidura reads an Indian IPO offer document (RHP, DRHP or prospectus) on your own computer and gives back a report you can check: key facts with the page they came from, 13 red-flag checks, every risk factor rewritten in plain English, a risk level, and a chat whose numbers are marked ✅ verified, ⚠️ unverifiable or ❌ contradicted against the document.** Every model is open-weight and runs locally; nothing is sent to a server.
 
 Vidura was the Mahabharata minister who saw danger early and said it plainly, even when the court did not want to hear it. Vidura does the same for an IPO offer document: it surfaces the facts and red flags, but never tells you whether to apply.
 
-> **Not investment advice.** Vidura summarises what a public filing discloses. It never says whether to apply, buy or sell, and never predicts a price or listing gain. The risk level describes the document, always with its reasons and a disclaimer; it is not a rating.
+> **Not investment advice.** Vidura summarises what a public filing discloses. It never says whether to apply, buy or sell, and never predicts a price or listing gain. The risk level describes the document and always carries its disclaimer; it is not a rating.
 
-**Live demo:** [vidura-ipo-xray.vercel.app](https://vidura-ipo-xray.vercel.app). A free, always-on showcase of reports prepared in advance on the author's laptop by Vidura's own models. Uploads and typed chat are switched off there (they need a server); [run it yourself](docs/getting-started/run.md) to analyse any document. **Models:** [AkshatTm/vidura-models on Hugging Face](https://huggingface.co/AkshatTm/vidura-models) (student GGUF and risk classifier).
+**Live demo:** [vidura-ipo-xray.vercel.app](https://vidura-ipo-xray.vercel.app). A free, always-on showcase of 41 IPO documents, all read in advance on the author's laptop by Vidura's own models. Uploads and typed chat are switched off there (they need a server); [run it yourself](docs/getting-started/run.md) to analyse any document. **Models:** [AkshatTm/vidura-models on Hugging Face](https://huggingface.co/AkshatTm/vidura-models) (student GGUF and risk classifier).
 
-![Vidura landing page: an X-ray lens over a real offer-document page](docs/screenshots/final/v2-landing.png)
+[![Vidura home page: a 3D offer document being scanned, with its numbers marked as matching or not](docs/screenshots/final/v3-landing.webp)](https://vidura-ipo-xray.vercel.app)
 
 **Documentation:** [docs site](docs/index.md) · [install](docs/getting-started/install.md) · [run](docs/getting-started/run.md) · [read a report](docs/user-guide/reading-results.md) · [API guide](docs/reference/api-guide.md) · [FAQ](docs/faq.md)
 
@@ -31,12 +33,12 @@ A Red Herring Prospectus runs to hundreds of pages; the Jio Platforms RHP used i
 
 | | |
 | --- | --- |
-| ![Report overview](docs/screenshots/final/v2-report-overview.png) | **Report overview.** Risk level (Low / Medium / High) with the checks and risks behind it and its disclaimer; the company's own summary of the offer (SOD), price band, issue size, promoter holding before and after. |
-| ![Red flags](docs/screenshots/final/v2-report-redflags.png) | **Red flags.** 13 rule-based checks (OK, Watch, Concern, not available, not applicable), each with the figure, the threshold and the page. Serious findings (regulator orders, fraud, wilful defaulter) are labelled by whom they concern; only those about the issuer force High ([C-ADR-26](docs/phase3/C_DECISIONS.md)). |
-| ![Risks](docs/screenshots/final/v2-report-risks.png) | **Risk factors.** Every numbered risk factor is split out, given a category by a fine-tuned classifier, marked as usual or rare against 29,677 risks from 440 past IPOs, and rewritten in plain English by a fine-tuned 4B model, with its numbers and hedges checked against the original. |
-| ![Financials](docs/screenshots/final/v2-report-financials.png) | **Financials.** Three fiscal years and the stub period: revenue, profit after tax, EPS, NAV per share, PAT margin, debt to equity, return on net worth, with a unit switch. |
-| ![Compare](docs/screenshots/final/v2-report-compare.png) | **Compare.** The listed peers from the basis-for-offer-price table, side by side with the issuer, and a reference from past IPOs. |
-| ![Library](docs/screenshots/final/v2-library.png) | **Library and upload.** Ten pre-analysed showcase IPOs and your own uploads. A stored report is reused only if the PDF hash, the pipeline version (4.2) and the models are unchanged; **Re-analyse** and **Delete** are on every report. |
+| ![Report overview](docs/screenshots/final/v3-report-overview.webp) | **Report overview.** Risk level (Low / Medium / High) on a gauge with its points and disclaimer; key figures with their pages; promoter holding before and after the offer. |
+| ![Red flags](docs/screenshots/final/v3-report-redflags.webp) | **Red flags.** 13 rule-based checks (OK, Watch, Concern, not available, not applicable), each with the figure, the threshold and the page. Serious findings (regulator orders, fraud, wilful defaulter) are labelled by whom they concern; only those about the issuer force High ([C-ADR-26](docs/phase3/C_DECISIONS.md)). |
+| ![Risks](docs/screenshots/final/v3-report-risks.webp) | **Risk factors.** Every numbered risk factor is split out, given a category by a fine-tuned classifier, marked as usual or rare against 29,677 risks from 440 past IPOs, and rewritten in plain English by a fine-tuned 4B model, with its numbers and hedges checked against the original. |
+| ![Financials](docs/screenshots/final/v3-report-financials.webp) | **Financials.** Three fiscal years and the stub period: revenue, profit after tax, EPS, NAV per share, PAT margin, debt to equity, return on net worth, with a unit switch. |
+| ![Facts, pages and Ask](docs/screenshots/final/v3-ask.webp) | **Facts, pages and Ask.** Each fact opens the page it came from, and the chat cites its pages. The live demo shows recorded answers to ready questions; a local copy answers anything you type. |
+| ![Library](docs/screenshots/final/v3-library.webp) | **Library.** 41 documents on the live demo: 31 full reports and 10 showcase IPOs with facts and prepared answers, each with the original PDF one click away. On your own machine you can upload more; a stored report is reused only if the PDF hash, the pipeline version (4.2) and the models are unchanged. |
 
 The chat answers from the document only, cites its pages, refuses advice and forecast questions before any model runs, and checks every number in the answer against the passage it cites. The number check uses no model: it normalises lakh, crore and million and compares values.
 
@@ -113,7 +115,8 @@ The upload pipeline runs 14 stages in a background job and streams progress to t
 | Documents | PyMuPDF, pdfplumber, rule-based section and table readers |
 | Models at run time | Ollama (GGUF), ONNX Runtime, PyTorch + transformers, sentence-transformers, bm25s |
 | Training (not on the laptop) | Kaggle notebooks through the official CLI, Colab jobs exchanged through a Hugging Face dataset ([training lanes](docs/operations/training-lanes.md)) |
-| Frontend | Next.js App Router, TypeScript strict, Tailwind, shadcn/ui, Motion, TanStack Query, Zustand, Recharts, MSW, openapi-typescript |
+| Frontend | Next.js App Router, TypeScript strict, Tailwind, shadcn/ui, GSAP, Three.js (React Three Fiber), Motion, TanStack Query, Zustand, Recharts, MSW, openapi-typescript |
+| Demo hosting | Vercel (static files only; no model runs there) |
 | Quality | pytest + Hypothesis, ruff, mypy, Vitest, Playwright, MkDocs Material (strict), markdownlint, a link checker, GitHub Actions |
 
 ## Models
@@ -152,7 +155,7 @@ Around these, BM25 and `bge-reranker-v2-m3` find the passages for the chat, `bge
 | Guard classifier | trained, **not shipped**; the keyword guard is used | google/muril-base-cased | [guard_muril](docs/model_cards/guard_muril.md) |
 | BiLSTM-CRF tagger | Phase 1 comparison, not in the product | trained from scratch | [bilstm_crf](docs/model_cards/bilstm_crf.md) |
 
-Licences of every base model and dataset: [NOTICE](NOTICE). The weights are not in this repository; [install](docs/getting-started/install.md) says where each one comes from and which are not published.
+Licences of every base model and dataset: [NOTICE](NOTICE). The weights are not in this repository. The student and the risk classifier are on [Hugging Face](https://huggingface.co/AkshatTm/vidura-models) for non-commercial use; [install](docs/getting-started/install.md) says where every file comes from.
 
 ## Quickstart (Windows)
 
@@ -218,7 +221,7 @@ start.bat stop.bat the Windows launcher
 
 ## Roadmap and what was cut
 
-Vidura v1.1 is the final version of a course project. Phase 4 planned new models (M1–M5), a second benchmark (Platform Bench) and gold v4; they were cut so the product could keep the measured Phase 3 models, and the time went into the SOD engine, the Financials tab, cache v2, a fairer risk level and the launcher. Hindi chat and voice input were removed on 3 Nov 2026 to keep one well-tested path. The full account, with reasons: [project history](docs/history.md) and the [changelog](CHANGELOG.md).
+Vidura v1.1 is the final version of a course project; the web app was redesigned and put online as a showcase after it. Phase 4 planned new models (M1–M5), a second benchmark (Platform Bench) and gold v4; they were cut so the product could keep the measured Phase 3 models, and the time went into the SOD engine, the Financials tab, cache v2, a fairer risk level and the launcher. Hindi chat and voice input were removed on 3 Nov 2026 to keep one well-tested path. The full account, with reasons: [project history](docs/history.md) and the [changelog](CHANGELOG.md).
 
 Ideas that are not planned work: OCR for scanned filings, red-flag checks for DRHPs that lack a price band, and a person-checked gold set beyond ten IPOs.
 
@@ -228,7 +231,7 @@ Issues and pull requests are welcome; read [CONTRIBUTING](CONTRIBUTING.md) first
 
 ## Licence
 
-Code: GNU AGPL 3.0 ([LICENSE](LICENSE)). Free to use and change. If you share a copy, or run a changed version as a service, you must keep the copyright notice and publish your source under the same licence. Copies taken before 19 December 2026 were released under MIT. The weak-label corpus of Ghosh et al. (`sohomghosh/Indian_IPO_datasets`) is CC BY-NC-SA 4.0, so models trained with it are non-commercial and are not released as public models. RHPs and prospectuses are public SEBI and exchange filings and are not redistributed here. Third-party models keep their own licences ([NOTICE](NOTICE)).
+Code: GNU AGPL 3.0 ([LICENSE](LICENSE)). Free to use and change. If you share a copy, or run a changed version as a service, you must keep the copyright notice and publish your source under the same licence. Copies taken before 19 December 2026 were released under MIT. The weak-label corpus of Ghosh et al. (`sohomghosh/Indian_IPO_datasets`) is CC BY-NC-SA 4.0, so models trained with it are non-commercial; the two the app uses are published on those terms on [Hugging Face](https://huggingface.co/AkshatTm/vidura-models). RHPs and prospectuses are public SEBI and exchange filings and are not redistributed here. Third-party models keep their own licences ([NOTICE](NOTICE)).
 
 ## Acknowledgements
 
